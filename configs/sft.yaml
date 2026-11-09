@@ -16,4 +16,4 @@ train:
 eval:
   max_new_tokens: 400
   batch_size: 16
-hf_repo: null   # e.g. <HF_ORG>/tiny-aya-indicfin-sft; adapters are pushed when set
+hf_repo: tanmay891/tiny-aya-indicfin-sft   # LoRA adapter only (CC-BY-NC), public per spec 12
