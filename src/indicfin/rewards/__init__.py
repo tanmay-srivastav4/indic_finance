@@ -1,6 +1,6 @@
 """VeRC-GRPO reward callables (spec 7.4). TRL signature: fn(prompts, completions, **columns) -> list[float].
 
-Columns (one list entry per completion): answer, answerable, tol_abs, tol_rel, question_numbers, language,
+Columns (one list entry per completion): gold_answer, answerable, tol_abs, tol_rel, question_numbers, language,
 expected_values, n_expected_steps, guidance. Only the completion is scored (a guided prefix lives in the prompt).
 Rewards are unweighted here; weights live in configs/grpo.yaml.
 """
@@ -22,7 +22,7 @@ def columns(record: Mapping, n_given: int = 0) -> dict:
     """Dataset columns for one prompt; n_given = number of gold steps already in the prompt prefix."""
     steps = record.get("steps", [])
     return {
-        "answer": record["target"]["value"],
+        "gold_answer": record["target"]["value"],  # not "answer": AlignTune's CuratorKIT step renames that column
         "answerable": record["answerable"],
         "tol_abs": record["target"]["tol_abs"],
         "tol_rel": record["target"]["tol_rel"],
@@ -37,7 +37,7 @@ def columns(record: Mapping, n_given: int = 0) -> dict:
 def _record(kw: dict, i: int) -> dict:
     return {
         "answerable": kw["answerable"][i],
-        "target": {"value": kw["answer"][i], "tol_abs": kw["tol_abs"][i], "tol_rel": kw["tol_rel"][i]},
+        "target": {"value": kw["gold_answer"][i], "tol_abs": kw["tol_abs"][i], "tol_rel": kw["tol_rel"][i]},
         "question_numbers": kw["question_numbers"][i],
     }
 
