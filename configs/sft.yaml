@@ -1,0 +1,19 @@
+# Curriculum SFT (spec 8.3): SFT-1 = T1+T2 (incl. unanswerable), SFT-2 = T3 x2 + 30% replay of T1/T2,
+# SFT-2 continues the SFT-1 LoRA weights. AlignTune create_sft_trainer(backend="unsloth").
+model: CohereLabs/tiny-aya-global
+seed: 42
+stage2: {t3_weight: 2, replay: 0.3}
+train:
+  num_epochs: 1
+  batch_size: 2
+  gradient_accumulation_steps: 8   # effective batch 16
+  learning_rate: 1.0e-4
+  lr_scheduler: cosine
+  warmup_ratio: 0.03
+  max_seq_length: 768
+  precision: fp16
+  lora: {r: 32, alpha: 64, dropout: 0.05}
+eval:
+  max_new_tokens: 400
+  batch_size: 16
+hf_repo: null   # e.g. <HF_ORG>/tiny-aya-indicfin-sft; adapters are pushed when set
