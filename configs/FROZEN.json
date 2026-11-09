@@ -1,0 +1,11 @@
+{
+ "generator_version": "0.1.0",
+ "sha256": {
+  "sft": "9eef0ba1b214b2d1718436379567feb4ae9d019b910e409e1e9bcc05ff969774",
+  "rl_pool": "2b8f1bf52cc878d220546b5ed0bcf10ff46ae19cdc74e3d4c9e88c53bb5d8b74",
+  "dev": "c593c0276a08b8096ee8cedd31eb0d7c5f0d4fd21c8ea493bf361fa739b13287",
+  "test_infamily": "a3d58b1448cfb8211c6609a78c60fdb5e842b01471b2ab9589e96e04cce8bfe1",
+  "test_heldout": "43c8552af8d29b075907613303f20e51f5c3dc0608ac4c2fb397dbcae9a8b843",
+  "test_abstain": "0eb8039daef8d54abd4d4a01e17ff2cce9751ad2d63839c818ab7d4aa364b5b9"
+ }
+}

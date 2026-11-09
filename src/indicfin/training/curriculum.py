@@ -1,0 +1,91 @@
+"""VeRC-GRPO guided prompts and phases (spec 8.5).
+
+A problem with n code-generated steps yields G2 (first ceil(n/2) steps given; n>=3, else G1), G1 (first step
+given; n>=2) and G0 (nothing given). Unanswerable problems are G0 only. The prefix goes in the ASSISTANT turn
+(prefill): prompt = chat_template([system, user], add_generation_prompt=True) + prefix, built on Kaggle where the
+tokenizer lives (see prompt_text). Rewards then score only the model's continuation.
+
+Phases: A 80% G2 + 20% G0 | B 80% G1 + 20% (G2 + G0) replay | C 80% G0 + 20% G1 replay.
+G0 shares keep ~15% unanswerable; every phase keeps >= 20% English (IRIS "English anchor").
+
+    python -m indicfin.training.curriculum --pool data/rl_pool.jsonl --sizes a=120,b=160,c=320
+"""
+
+import argparse
+import json
+import math
+import random
+from pathlib import Path
+
+from indicfin.prompts import messages
+from indicfin.rewards import columns
+
+MIX = {"a": {"G2": 0.8, "G0": 0.2}, "b": {"G1": 0.8, "G2": 0.1, "G0": 0.1}, "c": {"G0": 0.8, "G1": 0.2}}
+UNANSWERABLE_IN_G0 = 0.15
+MIN_ENGLISH = 0.2
+
+
+def levels(rec: dict) -> dict[str, int]:
+    n = len(rec["steps"])
+    if not rec["answerable"] or n < 2:
+        return {"G0": 0}
+    return {"G2": math.ceil(n / 2) if n >= 3 else 1, "G1": 1, "G0": 0}
+
+
+def guided_row(rec: dict, k: int, phase: str = "") -> dict:
+    lines = rec["solution"].split("\n")
+    return {
+        "id": rec["id"],
+        "phase": phase,
+        "messages": messages(rec["question"]),
+        "prefix": "".join(line + "\n" for line in lines[:k]),
+        **columns(rec, n_given=k),
+    }
+
+
+def prompt_text(row: dict, tokenizer) -> str:
+    """Kaggle side: chat-templated system+user turns, then the guided prefix inside the assistant turn."""
+    return tokenizer.apply_chat_template(row["messages"], add_generation_prompt=True, tokenize=False) + row["prefix"]
+
+
+def _draw(pool: list[dict], level: str, n: int, rng: random.Random, phase: str) -> list[dict]:
+    eligible = [r for r in pool if level in levels(r)]
+    if level == "G0":  # keep ~15% unanswerable inside the unguided share
+        ans = [r for r in eligible if r["answerable"]]
+        una = [r for r in eligible if not r["answerable"]]
+        n_u = round(n * UNANSWERABLE_IN_G0)
+        picks = rng.sample(una, min(n_u, len(una))) + rng.sample(ans, n - min(n_u, len(una)))
+    else:
+        picks = rng.sample(eligible, n)
+    return [guided_row(r, levels(r)[level], phase) for r in picks]
+
+
+def build_phase(pool: list[dict], phase: str, size: int, seed: int) -> list[dict]:
+    rng = random.Random(f"{seed}-{phase}")
+    rows: list[dict] = []
+    for level, share in MIX[phase].items():
+        rows += _draw(pool, level, round(size * share), rng, phase)
+    rng.shuffle(rows)
+    en = sum(r["language"] == "en" for r in rows) / max(len(rows), 1)
+    assert en >= MIN_ENGLISH, f"phase {phase}: English share {en:.2f} < {MIN_ENGLISH}"
+    return rows
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--pool", default="data/rl_pool.jsonl")
+    ap.add_argument("--sizes", default="a=120,b=160,c=320", help="prompts per phase (steps x prompts/step)")
+    ap.add_argument("--seed", type=int, default=42)
+    ap.add_argument("--out", default="data")
+    a = ap.parse_args()
+    pool = [json.loads(x) for x in Path(a.pool).read_text(encoding="utf-8").splitlines()]
+    for part in a.sizes.split(","):
+        phase, size = part.split("=")
+        rows = build_phase(pool, phase, int(size), a.seed)
+        out = Path(a.out) / f"grpo_{phase}.jsonl"
+        out.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8")
+        print(out, len(rows))
+
+
+if __name__ == "__main__":
+    main()

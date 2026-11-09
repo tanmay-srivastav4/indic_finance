@@ -1,0 +1,16 @@
+{
+  "id": "tanmay891/indicfin-01-sft-smoke",
+  "title": "indicfin-01-sft-smoke",
+  "code_file": "sft_smoke.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": "true",
+  "enable_gpu": "true",
+  "enable_tpu": "false",
+  "enable_internet": "true",
+  "machine_shape": "",
+  "dataset_sources": ["tanmay891/indicfin-secrets", "tanmay891/indicfin-code"],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}

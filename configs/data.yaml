@@ -1,0 +1,14 @@
+# Dataset build (spec 6). Deterministic: same seed + generator_version => byte-identical files.
+seed: 1234
+generator_version: "0.1.0"
+# Probability of keeping each language rendering in lang_mix splits => ~40/35/25 en/hi/hinglish.
+lang_keep: {en: 1.0, hi: 0.875, hinglish: 0.625}
+splits:
+  # train side
+  sft:           {groups: 1200, families: train,   unanswerable: 0.15, lang_mix: true}   # ~3,000 rows
+  rl_pool:       {groups: 1500, families: train,   unanswerable: 0.15, lang_mix: true}   # difficulty filter -> grpo_a/b/c, RFT
+  dev:           {groups: 50,   families: train,   unanswerable: 0.15}                   # 150 rows, the only dev split
+  # tests (frozen; never train/tune on these)
+  test_infamily: {groups: 150,  families: train,   unanswerable: 0.0}                    # 450 rows, 150/lang
+  test_heldout:  {groups: 50,   families: heldout, unanswerable: 0.0}                    # 150 rows
+  test_abstain:  {groups: 34,   families: train,   unanswerable: 1.0}                    # 102 rows
