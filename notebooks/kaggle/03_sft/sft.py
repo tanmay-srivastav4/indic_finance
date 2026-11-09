@@ -13,7 +13,7 @@
 # `SMOKE = True` runs 5 steps per stage on 16 dev rows (spec: smoke-test every config before a full run).
 
 # %% Settings
-SMOKE = True
+SMOKE = False
 
 # %% Setup: token, install, unsloth first, package + data
 import glob, json, logging, os, subprocess, sys, tarfile
