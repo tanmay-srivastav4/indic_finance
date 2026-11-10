@@ -80,6 +80,7 @@ t0 = time.time()
 counts = {}
 for i in range(0, len(cands), 200):  # chunks so progress shows in the log
     counts |= sample(model, tok, cands[i : i + 200], max_new_tokens=320, batch_size=8)
+    json.dump(counts, open(OUT + "/pass_counts.json", "w"), indent=0)  # partial results survive a timeout
     print(f"{len(counts)}/{len(cands)} sampled, {time.time() - t0:.0f}s, hist so far {histogram(counts)}", flush=True)
 json.dump(counts, open(OUT + "/pass_counts.json", "w"), indent=0)
 

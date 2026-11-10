@@ -10,10 +10,24 @@ from indicfin.prompts import messages
 from indicfin.verifier.verify import verify
 
 
+def chat(question: str, shots: list[tuple[str, str]] = ()) -> list[dict]:
+    """System prompt, optional few-shot (question, solution) turns, then the question."""
+    m = messages(question)
+    return m[:1] + [t for q, a in shots for t in messages(q, a)[1:]] + m[1:]
+
+
 def generate(
-    model, tokenizer, rows: list[dict], max_new_tokens: int = 400, batch_size: int = 16, n: int = 1, temperature=None
+    model,
+    tokenizer,
+    rows: list[dict],
+    max_new_tokens: int = 400,
+    batch_size: int = 16,
+    n: int = 1,
+    temperature=None,
+    shots: list[tuple[str, str]] = (),
 ) -> list[str]:
-    """Greedy by default; with `temperature`, samples `n` completions per row (row-major: n for row 0, then row 1...)."""
+    """Greedy by default; with `temperature`, samples `n` completions per row (row-major: n for row 0, then row 1...).
+    A row's optional `prefix` is prefilled into the assistant turn (guided prompts); completions exclude it."""
     import torch
 
     tokenizer.padding_side = "left"
@@ -23,7 +37,8 @@ def generate(
     for i in range(0, len(rows), batch_size):
         chunk = rows[i : i + batch_size]
         texts = [
-            tokenizer.apply_chat_template(messages(r["question"]), add_generation_prompt=True, tokenize=False)
+            tokenizer.apply_chat_template(chat(r["question"], shots), add_generation_prompt=True, tokenize=False)
+            + r.get("prefix", "")
             for r in chunk
         ]
         enc = tokenizer(texts, return_tensors="pt", padding=True, add_special_tokens=False).to(model.device)
@@ -32,8 +47,11 @@ def generate(
                 **enc,
                 max_new_tokens=max_new_tokens,
                 pad_token_id=tokenizer.pad_token_id,
-                **({"do_sample": True, "temperature": temperature, "top_p": 1.0, "num_return_sequences": n}
-                   if temperature else {"do_sample": False}),
+                **(
+                    {"do_sample": True, "temperature": temperature, "top_p": 1.0, "num_return_sequences": n}
+                    if temperature
+                    else {"do_sample": False}
+                ),
             )
         outs += tokenizer.batch_decode(gen[:, enc["input_ids"].shape[1] :], skip_special_tokens=True)
     return outs

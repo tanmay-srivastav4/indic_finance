@@ -13,7 +13,7 @@
 # Logic lives in `indicfin.training.grpo`. `SMOKE = True`: 2 steps per phase, 16 dev rows.
 
 # %% Settings
-SMOKE = True
+SMOKE = False
 
 # %% Setup: token, install, unsloth first, package + data
 import glob, json, logging, os, subprocess, sys

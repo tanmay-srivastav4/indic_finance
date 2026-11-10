@@ -23,7 +23,9 @@ log = logging.getLogger(__name__)
 def stage_rows(rows: list[dict], stage: int, seed: int, t3_weight: int = 2, replay: float = 0.3) -> list[dict]:
     rng = random.Random(f"{seed}-sft-{stage}")
     easy = [r for r in rows if r["tier"] <= 2]
-    if stage == 1:
+    if stage == 0:  # single stage on everything (RFT)
+        out = list(rows)
+    elif stage == 1:
         out = list(easy)
     else:
         hard = [r for r in rows if r["tier"] == 3]
@@ -85,6 +87,9 @@ def _load_adapter(path: str, max_seq_length: int):
     from unsloth import FastLanguageModel
 
     model, tok = FastLanguageModel.from_pretrained(path, max_seq_length=max_seq_length, load_in_4bit=True, dtype=None)
+    for n, p in model.named_parameters():  # a loaded adapter may come back frozen; we continue training it
+        if "lora_" in n:
+            p.requires_grad_(True)
     return model, tok
 
 

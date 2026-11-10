@@ -1,0 +1,20 @@
+# RFT (spec 8.6): verifier-filtered self-samples of the SFT model -> SFT 1 epoch from the SFT adapter.
+# Same structure as sft.yaml so indicfin.training.sft.run trains it (stages=(0,) = one stage on all rows).
+model: CohereLabs/tiny-aya-global
+seed: 42
+sample: {n_unguided: 8, n_guided: 4, temperature: 0.9, max_new_tokens: 320}
+stage2: {t3_weight: 2, replay: 0.3}   # unused (stage 0)
+train:
+  num_epochs: 1
+  batch_size: 2
+  gradient_accumulation_steps: 8
+  learning_rate: 5.0e-5
+  lr_scheduler: cosine
+  warmup_ratio: 0.03
+  max_seq_length: 768
+  precision: fp16
+  lora: {r: 32, alpha: 64, dropout: 0.05}
+eval:
+  max_new_tokens: 400
+  batch_size: 16
+hf_repo: tanmay891/tiny-aya-indicfin-rft   # LoRA adapter only (CC-BY-NC)
