@@ -1,5 +1,12 @@
 # Run log (newest first) — spec 9.5
 
+## E0-dev · 2026-11-10 · base tiny-aya-global (4-bit) · same system prompt · Kaggle T4 · account A
+- kernel: indicfin-07-baselines v1 · dev n=150 · greedy, max 400 tokens · GPU-h ≈ 0.4
+- 0-shot: acc **0.040** (en .08 / hi .00 / hinglish .04) · format 0.95 · calc_ok 0.00 · abstain recall 0.04 · false-abstain 0.00
+- 3-shot (same-language shots: T1, T2, unanswerable): acc **0.107** (en .14 / hi .10 / hinglish .08) · format 0.95 · calc_ok 0.15 · abstain recall 0.00
+- base invents missing numbers (e.g. assumes 18% or 12% GST when the rate is absent) → demo preset for the honesty claim
+- vs E1 SFT stage 1: acc 0.273 · abstain recall 0.70
+
 ## SMOKE-grpo-phases · 2026-11-10 · Kaggle T4 · account A
 - kernel: indicfin-05-grpo v1 · SFT stage-1 adapter · provisional (unfiltered) phase sets · 2 steps/phase, dev n=16 · GPU-h ≈ 0.2
 - A→B→C chain works on one LoRA; s/step A 138 (incl. warm-up) · B 61 · C 67 · peak 5.2 GB · format 1.00 · frac zero-std groups 0.5–0.75
