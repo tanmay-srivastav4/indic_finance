@@ -22,3 +22,4 @@ train:
   seed: 42
 # AlignTune 0.1.32 derives max_completion_length = 0.4 * max_seq_length, so we set
 # max_seq_length = max_completion_length / 0.4 (320 -> 800, 256 -> 640).
+hf_repo: tanmay891/tiny-aya-indicfin-grpo   # LoRA adapter only (CC-BY-NC)

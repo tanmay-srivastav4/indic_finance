@@ -8,7 +8,7 @@ tokenizer lives (see prompt_text). Rewards then score only the model's continuat
 Phases: A 80% G2 + 20% G0 | B 80% G1 + 20% (G2 + G0) replay | C 80% G0 + 20% G1 replay.
 G0 shares keep ~15% unanswerable; every phase keeps >= 20% English (IRIS "English anchor").
 
-    python -m indicfin.training.curriculum --pool data/rl_pool.jsonl --sizes a=120,b=160,c=320
+    python -m indicfin.training.curriculum --pool data/rl_pool.jsonl --pass_counts data/pass_counts.json --sizes a=120,b=160,c=320
 """
 
 import argparse
@@ -29,7 +29,10 @@ def levels(rec: dict) -> dict[str, int]:
     n = len(rec["steps"])
     if not rec["answerable"] or n < 2:
         return {"G0": 0}
-    return {"G2": math.ceil(n / 2) if n >= 3 else 1, "G1": 1, "G0": 0}
+    out = {"G2": math.ceil(n / 2) if n >= 3 else 1, "G1": 1, "G0": 0}
+    if rec.get("pass_count") == 0:  # difficulty filter: unsolved unguided -> guided levels only (spec 8.4)
+        del out["G0"]
+    return out
 
 
 def guided_row(rec: dict, k: int, phase: str = "") -> dict:
@@ -77,8 +80,13 @@ def main() -> None:
     ap.add_argument("--sizes", default="a=120,b=160,c=320", help="prompts per phase (steps x prompts/step)")
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--out", default="data")
+    ap.add_argument("--pass_counts", help="difficulty-filter output (pass_counts.json); restricts and tags the pool")
     a = ap.parse_args()
     pool = [json.loads(x) for x in Path(a.pool).read_text(encoding="utf-8").splitlines()]
+    if a.pass_counts:
+        from indicfin.training.difficulty import apply
+
+        pool = apply(pool, json.loads(Path(a.pass_counts).read_text(encoding="utf-8")))
     for part in a.sizes.split(","):
         phase, size = part.split("=")
         rows = build_phase(pool, phase, int(size), a.seed)

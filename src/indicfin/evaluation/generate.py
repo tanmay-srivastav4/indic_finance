@@ -10,7 +10,10 @@ from indicfin.prompts import messages
 from indicfin.verifier.verify import verify
 
 
-def generate(model, tokenizer, rows: list[dict], max_new_tokens: int = 400, batch_size: int = 16) -> list[str]:
+def generate(
+    model, tokenizer, rows: list[dict], max_new_tokens: int = 400, batch_size: int = 16, n: int = 1, temperature=None
+) -> list[str]:
+    """Greedy by default; with `temperature`, samples `n` completions per row (row-major: n for row 0, then row 1...)."""
     import torch
 
     tokenizer.padding_side = "left"
@@ -26,7 +29,11 @@ def generate(model, tokenizer, rows: list[dict], max_new_tokens: int = 400, batc
         enc = tokenizer(texts, return_tensors="pt", padding=True, add_special_tokens=False).to(model.device)
         with torch.no_grad():
             gen = model.generate(
-                **enc, max_new_tokens=max_new_tokens, do_sample=False, pad_token_id=tokenizer.pad_token_id
+                **enc,
+                max_new_tokens=max_new_tokens,
+                pad_token_id=tokenizer.pad_token_id,
+                **({"do_sample": True, "temperature": temperature, "top_p": 1.0, "num_return_sequences": n}
+                   if temperature else {"do_sample": False}),
             )
         outs += tokenizer.batch_decode(gen[:, enc["input_ids"].shape[1] :], skip_special_tokens=True)
     return outs
