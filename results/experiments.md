@@ -2,7 +2,13 @@
 
 ## E2-run1 VeRC-GRPO · launched 2026-11-10 15:16 · kernel indicfin-05-grpo v2 · account A — results pending
 - phase sets from the filter: A 120 (96 guided) · B 160 (144 guided) · C 320 (64 guided, 38 unanswerable); en ≥ 40% each
-## E2b-run1 RFT · launched 2026-11-10 15:17 · kernel indicfin-06-rft v1 · account A — results pending (no separate smoke run)
+## E2b-run1 RFT · 2026-11-10 15:17–17:35 · kernel indicfin-06-rft v1 · account A · GPU-h ≈ 2.3 (2 T4 sampling + 1 T4 train)
+- jobs 1087 (491 unguided ×8, 596 G1-guided ×4) → 6312 samples in 6.1k s → **1162 accepted rows (550 problems)**
+- accepted by family: gst_add 437 · disc_single 268 · gst_inc_base 171 · si 152 · disc_succ 75 · emi 37 · ci 22 (skewed to easy)
+- SFT 1 epoch from SFT stage 1, lr 5e-5: 73 steps, loss 0.10, 1.1k s
+- dev acc **0.267** (en .26 / hi .26 / hinglish .28) vs SFT 0.273 → no gain (within CI) · format 0.99 · calc_ok 0.15 · abstain recall 0.78 · false-abstain 0.016
+- by family vs SFT: emi .10→.14 · si .24→.29 · gst_inc_base .33→.19 · rest ≈ same
+- adapter: tanmay891/tiny-aya-indicfin-rft (public)
 
 ## DIFFICULTY · 2026-11-10 · SFT stage-1 adapter · kernel indicfin-04-difficulty v1 · account A · GPU-h ≈ 4.9 (1 T4)
 - 1200 rl_pool problems × 8 unguided samples, T 0.9: pass-count hist {0: 604, 1: 142, 2: 74, 3: 63, 4: 42, 5: 36, 6: 52, 7: 74, 8: 113}
