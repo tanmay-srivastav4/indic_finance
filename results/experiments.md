@@ -8,7 +8,7 @@
 - 1200 rl_pool problems × 8 unguided samples, T 0.9: pass-count hist {0: 604, 1: 142, 2: 74, 3: 63, 4: 42, 5: 36, 6: 52, 7: 74, 8: 113}
 - dropped 113 (8/8) · unguided-eligible 483 (1–7/8) · guided-only 604 (0/8) → reverse curriculum is load-bearing
 - mean solve rate: gst_add .54 · disc_single .27 · si .18 · gst_inc_base .17 · disc_succ .05 · ci .00 · emi .00; unanswerable .64–.97
-- HF check: token user tanmay891, repo tiny-aya-indicfin-sft **not found** → the SFT adapter push did not happen
+- HF check: repo was missing because the SFT run read hf_repo: None (stale code dataset), not a token problem; fixed by 08_push_sft
 - s/step note: sampling ~14 s/problem on one T4 → notebook now samples on both T4s for reruns
 
 ## E0-dev · 2026-11-10 · base tiny-aya-global (4-bit) · same system prompt · Kaggle T4 · account A
@@ -29,7 +29,7 @@
 - stage1: 2583 rows, 162 steps, loss 0.21, 2.0k s · dev acc **0.273** (en .28 / hi .26 / hinglish .28) · format 0.99 · calc_ok 0.18 · abstain recall 0.70 · false-abstain 0.00
 - stage2: 1617 rows, 102 steps, loss 0.21, 1.3k s · dev acc 0.260 (en .28 / hi .26 / hinglish .24) · format 1.00 · calc_ok 0.15 · abstain recall 0.78 · false-abstain 0.00
 - by family (stage1 → stage2): gst_add .75→.79 · disc_single .38→.43 · si .24→.29 · gst_inc_base .33→.05 · disc_succ .05→.05 · ci .00→.05 · emi .10→.10
-- best = stage1 (by dev acc). Adapters saved in kernel output (sft_run/sft{1,2}/final); HF push not visible publicly yet — check
+- best = stage1 (by dev acc). Adapters saved in kernel output (sft_run/sft{1,2}/final); published to tanmay891/tiny-aya-indicfin-sft via kernel indicfin-08-push-sft (original push skipped: stale code dataset had hf_repo null)
 - reading: format/abstention learned; errors are almost all wrong_value (arithmetic), calc_ok low → GRPO needed; stage 2 cost gst_inc_base
 
 ## SMOKE-sft-entrypoint · 2026-11-10 · Kaggle T4 · account A
