@@ -9,7 +9,8 @@ train:
   batch_size: 4                    # completions per device step
   gradient_accumulation_steps: 4   # => 16 completions = 4 prompts per optimizer step
   learning_rate: 5.0e-6
-  beta: 0.04
+  beta: 0.0   # spec 0.04; smoke showed KL~1.0 at step 1 => Unsloth's GRPO uses the BASE model (adapter off) as
+              # reference, which would pull the policy back from SFT. beta 0 (DAPO/Dr.GRPO style) removes that drag.
   epsilon: 0.2
   epsilon_high: 0.28
   loss_type: grpo

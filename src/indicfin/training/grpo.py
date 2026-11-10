@@ -1,8 +1,8 @@
 """VeRC-GRPO phases A -> B -> C (spec 8.5) via AlignTune create_rl_trainer(algorithm="grpo", backend="unsloth").
 
-Every phase trains the same in-memory LoRA model, which starts from the SFT adapter. TRL 1.7.1 copies the
-pre-trained adapter into a frozen "ref" adapter when beta != 0, so the KL term anchors to the policy at the start
-of each phase (SFT for A, A for B, B for C) rather than to the base model. After each phase the dev split is
+Every phase trains the same in-memory LoRA model, which starts from the SFT adapter. Plain TRL 1.7.1 would copy the
+pre-trained adapter into a frozen "ref" adapter, but under Unsloth's patched trainer the smoke run measured KL ~1.0
+at step 1, i.e. the reference is the base model; configs/grpo.yaml therefore sets beta 0. After each phase the dev split is
 scored with the verifier.
 
 Kaggle: run(cfg, phase_rows, dev_rows, adapter, out_dir, max_steps=None).

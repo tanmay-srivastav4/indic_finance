@@ -1,5 +1,10 @@
 # Run log (newest first) — spec 9.5
 
+## SMOKE-grpo-phases · 2026-11-10 · Kaggle T4 · account A
+- kernel: indicfin-05-grpo v1 · SFT stage-1 adapter · provisional (unfiltered) phase sets · 2 steps/phase, dev n=16 · GPU-h ≈ 0.2
+- A→B→C chain works on one LoRA; s/step A 138 (incl. warm-up) · B 61 · C 67 · peak 5.2 GB · format 1.00 · frac zero-std groups 0.5–0.75
+- **KL ≈ 1.0 at step 1** → reference = base model under Unsloth, not the SFT adapter → beta set 0.04 → 0.0 (deviation from spec 8.5)
+
 ## E1-run1 · 2026-11-10 · curriculum SFT (full) · tiny-aya-global · Kaggle T4 · account A (tanmay891)
 - kernel: tanmay891/indicfin-03-sft v2 · data: frozen splits (configs/FROZEN.json) · config: configs/sft.yaml
 - launched 01:44 automatically after the smoke run passed · wall ≈ 1h05 · GPU-h ≈ 1.1
