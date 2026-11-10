@@ -1,5 +1,16 @@
 # Run log (newest first) — spec 9.5
 
+## E2-run1 VeRC-GRPO · launched 2026-11-10 15:16 · kernel indicfin-05-grpo v2 · account A — results pending
+- phase sets from the filter: A 120 (96 guided) · B 160 (144 guided) · C 320 (64 guided, 38 unanswerable); en ≥ 40% each
+## E2b-run1 RFT · launched 2026-11-10 15:17 · kernel indicfin-06-rft v1 · account A — results pending (no separate smoke run)
+
+## DIFFICULTY · 2026-11-10 · SFT stage-1 adapter · kernel indicfin-04-difficulty v1 · account A · GPU-h ≈ 4.9 (1 T4)
+- 1200 rl_pool problems × 8 unguided samples, T 0.9: pass-count hist {0: 604, 1: 142, 2: 74, 3: 63, 4: 42, 5: 36, 6: 52, 7: 74, 8: 113}
+- dropped 113 (8/8) · unguided-eligible 483 (1–7/8) · guided-only 604 (0/8) → reverse curriculum is load-bearing
+- mean solve rate: gst_add .54 · disc_single .27 · si .18 · gst_inc_base .17 · disc_succ .05 · ci .00 · emi .00; unanswerable .64–.97
+- HF check: token user tanmay891, repo tiny-aya-indicfin-sft **not found** → the SFT adapter push did not happen
+- s/step note: sampling ~14 s/problem on one T4 → notebook now samples on both T4s for reruns
+
 ## E0-dev · 2026-11-10 · base tiny-aya-global (4-bit) · same system prompt · Kaggle T4 · account A
 - kernel: indicfin-07-baselines v1 · dev n=150 · greedy, max 400 tokens · GPU-h ≈ 0.4
 - 0-shot: acc **0.040** (en .08 / hi .00 / hinglish .04) · format 0.95 · calc_ok 0.00 · abstain recall 0.04 · false-abstain 0.00

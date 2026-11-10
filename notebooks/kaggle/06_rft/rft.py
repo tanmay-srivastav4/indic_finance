@@ -42,6 +42,11 @@ js = jobs(pool, counts, cfg["sample"]["n_unguided"], cfg["sample"]["n_guided"])
 if SMOKE:
     js = js[:16]
 print(len(js), "jobs:", sum(j["prefix"] == "" for j in js), "unguided,", sum(j["prefix"] != "" for j in js), "guided")
+# unguided 8x samples already drawn by the difficulty filter (same model, same settings): reuse them
+prev = {d["id"]: d for f in glob.glob("/kaggle/input/**/samples[01].jsonl", recursive=True)
+        for d in map(json.loads, open(f, encoding="utf-8"))}
+todo = [j for j in js if not (j["prefix"] == "" and j["id"] in prev)]
+print(len(js) - len(todo), "jobs reused from the filter;", len(todo), "to sample")
 W = "/kaggle/working"
 procs = []
 t0 = time.time()
@@ -59,6 +64,7 @@ from indicfin.training.rft import select
 
 by_id = {j["id"]: j for j in js}
 done = [json.loads(x) for g in (0, 1) for x in open(f"{W}/samples{g}.jsonl", encoding="utf-8")]
+done += [prev[j["id"]] for j in js if j not in todo]
 order = [by_id[d["id"]] for d in done]
 rft_rows = select(order, [d["completions"] for d in done])
 n_samples = sum(len(d["completions"]) for d in done)
