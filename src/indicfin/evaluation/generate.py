@@ -4,10 +4,25 @@ Same system prompt + chat template for every system (spec 10). Torch/transformer
 scoring half is usable (and tested) without a GPU.
 """
 
+import re
 from collections import defaultdict
 
+from indicfin.calc.sandbox import evaluate, extract_calc
 from indicfin.prompts import messages
-from indicfin.verifier.verify import verify
+from indicfin.verifier.verify import completion_text, verify
+
+BOX = re.compile(r"\\boxed\{(?:[^{}]|\{[^{}]*\})*\}")
+
+
+def calc_executed(completion) -> str:
+    """'Model + calculator' system: the final answer is the sandbox value of the model's own calc line (when it has
+    one that evaluates); otherwise the model's boxed answer is kept. Scored with the same verifier."""
+    text = completion_text(completion)
+    expr = extract_calc(text)
+    value = evaluate(expr) if expr else None
+    if value is None:
+        return text
+    return BOX.sub("", text) + f"\n\\boxed{{{value:.2f}}}"
 
 
 def chat(question: str, shots: list[tuple[str, str]] = ()) -> list[dict]:
@@ -79,5 +94,8 @@ def score(rows: list[dict], completions: list[str]) -> dict:
         "calc_ok": mean([v.calc_ok is True for v in ans]),
         "abstain_recall": mean([v.correct for v in una]),
         "false_abstain": mean([v.reason == "false_abstain" for v in ans]),
+        "calc_exec_accuracy": mean(
+            [verify(r, calc_executed(c)).correct for r, c in zip(rows, completions, strict=True)]
+        ),
         "reasons": dict(sorted({k: sum(v.reason == k for v in res) for k in {v.reason for v in res}}.items())),
     }

@@ -131,3 +131,32 @@ def test_aligntune_per_sample_adapters():
         fn = s["params"]["function"]
         assert fn(rec["solution"], **row) == 1.0
         assert fn("\boxed{1}", **row) == 0.0
+
+
+def test_calc_correct_reward_and_calc_executed():
+    from indicfin.evaluation.generate import calc_executed
+    from indicfin.rewards import calc_correct_reward
+    from indicfin.verifier.verify import verify
+
+    kw = {
+        "gold_answer": ["1180.00"],
+        "answerable": [True],
+        "tol_abs": ["0.5"],
+        "tol_rel": ["0.0005"],
+        "question_numbers": [["1000", "18"]],
+    }
+    box = chr(92) + "boxed"  # a backslash, without fighting string escapes
+    right_formula_wrong_box = f"1. GST = 180\ncalc: 1000*(1+18/100)\n{box}{{1170}}"
+    assert calc_correct_reward(None, [right_formula_wrong_box], **kw) == [1.0]
+    assert calc_correct_reward(None, [f"calc: 1180\n{box}{{1180}}"], **kw) == [0.0]  # anti-gaming: no operator
+    assert calc_correct_reward(None, [right_formula_wrong_box], **{**kw, "answerable": [False]}) == [0.0]
+    fixed = calc_executed(right_formula_wrong_box)
+    assert fixed.count(box) == 1 and fixed.endswith(f"{box}{{1180.00}}")
+    rec = {
+        "answerable": True,
+        "target": {"value": "1180.00", "tol_abs": "0.5", "tol_rel": "0.0005"},
+        "question_numbers": ["1000", "18"],
+    }
+    assert not verify(rec, right_formula_wrong_box).correct and verify(rec, fixed).correct
+    abstain = f"Rate missing.\n{box}{{INSUFFICIENT}}"
+    assert calc_executed(abstain) == abstain

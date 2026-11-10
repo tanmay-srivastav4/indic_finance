@@ -51,23 +51,33 @@ def prompt_text(row: dict, tokenizer) -> str:
     return tokenizer.apply_chat_template(row["messages"], add_generation_prompt=True, tokenize=False) + row["prefix"]
 
 
-def _draw(pool: list[dict], level: str, n: int, rng: random.Random, phase: str) -> list[dict]:
+def _sample(items: list[dict], n: int, rng: random.Random, boost: dict[str, float] | None) -> list[dict]:
+    """Sample without replacement; `boost` = per-family weights (weighted reservoir: key = u ** (1 / w))."""
+    if not boost:
+        return rng.sample(items, n)
+    keyed = sorted(items, key=lambda r: rng.random() ** (1 / boost.get(r["task_family"], 1.0)), reverse=True)
+    return keyed[:n]
+
+
+def _draw(pool: list[dict], level: str, n: int, rng: random.Random, phase: str, boost=None) -> list[dict]:
     eligible = [r for r in pool if level in levels(r)]
     if level == "G0":  # keep ~15% unanswerable inside the unguided share
         ans = [r for r in eligible if r["answerable"]]
         una = [r for r in eligible if not r["answerable"]]
         n_u = round(n * UNANSWERABLE_IN_G0)
-        picks = rng.sample(una, min(n_u, len(una))) + rng.sample(ans, n - min(n_u, len(una)))
+        picks = rng.sample(una, min(n_u, len(una))) + _sample(ans, n - min(n_u, len(una)), rng, boost)
     else:
-        picks = rng.sample(eligible, n)
+        picks = _sample(eligible, n, rng, boost)
     return [guided_row(r, levels(r)[level], phase) for r in picks]
 
 
-def build_phase(pool: list[dict], phase: str, size: int, seed: int) -> list[dict]:
+def build_phase(
+    pool: list[dict], phase: str, size: int, seed: int, boost: dict[str, float] | None = None
+) -> list[dict]:
     rng = random.Random(f"{seed}-{phase}")
     rows: list[dict] = []
     for level, share in MIX[phase].items():
-        rows += _draw(pool, level, round(size * share), rng, phase)
+        rows += _draw(pool, level, round(size * share), rng, phase, boost)
     rng.shuffle(rows)
     en = sum(r["language"] == "en" for r in rows) / max(len(rows), 1)
     assert en >= MIN_ENGLISH, f"phase {phase}: English share {en:.2f} < {MIN_ENGLISH}"
@@ -81,7 +91,10 @@ def main() -> None:
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--out", default="data")
     ap.add_argument("--pass_counts", help="difficulty-filter output (pass_counts.json); restricts and tags the pool")
+    ap.add_argument("--boost", default="", help="family sampling weights, e.g. emi=3,ci=2")
+    ap.add_argument("--name", default="grpo", help="output file prefix: <out>/<name>_<phase>.jsonl")
     a = ap.parse_args()
+    boost = {k: float(v) for k, v in (x.split("=") for x in a.boost.split(",") if x)}
     pool = [json.loads(x) for x in Path(a.pool).read_text(encoding="utf-8").splitlines()]
     if a.pass_counts:
         from indicfin.training.difficulty import apply
@@ -89,8 +102,8 @@ def main() -> None:
         pool = apply(pool, json.loads(Path(a.pass_counts).read_text(encoding="utf-8")))
     for part in a.sizes.split(","):
         phase, size = part.split("=")
-        rows = build_phase(pool, phase, int(size), a.seed)
-        out = Path(a.out) / f"grpo_{phase}.jsonl"
+        rows = build_phase(pool, phase, int(size), a.seed, boost)
+        out = Path(a.out) / f"{a.name}_{phase}.jsonl"
         out.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8")
         print(out, len(rows))
 

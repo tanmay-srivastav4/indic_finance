@@ -1,5 +1,16 @@
 # Run log (newest first) — spec 9.5
 
+## E2-run2 VeRC-GRPO · launched 2026-11-10 18:15 · kernel indicfin-09-grpo-run2 · account A — results pending
+- base: SFT stage 1 · config configs/grpo2.yaml · data grpo2_{a,b,c} (A 120 · B 160 · C 480; family boost emi=3, ci=3, disc_succ=2)
+- changes vs run 1: num_generations 8 (32 completions/step), phase C 80 → 120 steps, + calc_correct_reward 0.2
+  (calc line correct against GOLD under the anti-gaming rule). Correctness share of max reward: 56% (A/B), 61% (C)
+- no separate smoke run (only generations/reward changed; first dev eval after phase A is the check)
+
+## NEW METRIC calc_exec_accuracy ("model + calculator") · 2026-11-10
+- answer = sandbox value of the model's own calc line when it evaluates, else the boxed answer; same verifier
+- SFT stage 1 dev: model-only **0.273** → model + calculator **0.813**
+- SFT answerable dev items: calc formula right 103/123 (84%) vs boxed right 22/123; EMI formula right 0/18 (wrong formula)
+
 ## E2-run1 VeRC-GRPO · 2026-11-10 16:05–~17:55 · kernel indicfin-05-grpo v2 · account A · GPU-h ≈ 1.8
 - base: SFT stage 1 (tanmay891/tiny-aya-indicfin-sft) · config grpo.yaml (beta 0) · phase sets from the difficulty filter:
   A 120 (96 guided) · B 160 (144 guided) · C 320 (64 guided, 38 unanswerable); en ≥ 40% each

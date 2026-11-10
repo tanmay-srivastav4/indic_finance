@@ -10,8 +10,9 @@ import unicodedata
 from collections.abc import Mapping
 from decimal import Decimal
 
+from indicfin.calc.sandbox import calc_ok
 from indicfin.verifier.normalize import parse_answer
-from indicfin.verifier.verify import completion_text, extract_boxes, verify
+from indicfin.verifier.verify import completion_text, extract_boxes, question_numbers, verify
 
 ACRONYMS = re.compile(r"\b(?:GST|EMI|MRP|FD|TV|INR|Rs|p\.a)\b", re.IGNORECASE)
 SMALL = Decimal(100)  # below this, a step value is a rate/factor/count: compare relatively, not in rupees
@@ -56,6 +57,27 @@ def format_reward(prompts, completions, **kw) -> list[float]:
 
 def calc_reward(prompts, completions, **kw) -> list[float]:
     return [float(v.calc_ok is True) for v in _verified(completions, kw)]
+
+
+def calc_correct_reward(prompts, completions, **kw) -> list[float]:
+    """1.0 if the calc line passes the anti-gaming rule against the GOLD value (right formula even when the boxed
+    mental arithmetic is off); 0 for unanswerable. Added in E2-run2: SFT dev showed 84% right formulas, 18% right boxes."""
+    out = []
+    for i, c in enumerate(completions):
+        r = _record(kw, i)
+        if not r["answerable"]:
+            out.append(0.0)
+            continue
+        t = r["target"]
+        ok = calc_ok(
+            completion_text(c),
+            question_numbers(r),
+            Decimal(str(t["value"])),
+            Decimal(str(t["tol_abs"])),
+            Decimal(str(t["tol_rel"])),
+        )
+        out.append(float(ok))
+    return out
 
 
 def _close(x: Decimal, gold: Decimal, tol_abs: Decimal, tol_rel: Decimal) -> bool:
@@ -122,7 +144,10 @@ def language_reward(prompts, completions, **kw) -> list[float]:
     ]
 
 
-ALL_REWARDS = {f.__name__: f for f in (correctness_reward, format_reward, calc_reward, process_reward, language_reward)}
+ALL_REWARDS = {
+    f.__name__: f
+    for f in (correctness_reward, format_reward, calc_reward, calc_correct_reward, process_reward, language_reward)
+}
 
 
 def _per_sample(fn):

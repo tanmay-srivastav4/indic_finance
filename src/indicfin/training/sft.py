@@ -101,7 +101,7 @@ def dev_eval(model, tokenizer, dev_rows: list[dict], max_new_tokens: int, batch_
     FastLanguageModel.for_inference(model)
     comps = generate(model, tokenizer, dev_rows, max_new_tokens=max_new_tokens, batch_size=batch_size)
     FastLanguageModel.for_training(model)
-    return {"metrics": score(dev_rows, comps), "samples": comps[:6]}
+    return {"metrics": score(dev_rows, comps), "samples": comps[:6], "completions": comps}
 
 
 def run(

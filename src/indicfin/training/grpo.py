@@ -120,6 +120,13 @@ def run(
         model.save_pretrained(str(phase_dir / "final"))
         tok.save_pretrained(str(phase_dir / "final"))
         ev = dev_eval(model, tok, dev_rows, eval_max_new_tokens, 16)
+        (phase_dir / "dev_completions.jsonl").write_text(
+            "".join(
+                json.dumps({"id": r["id"], "completion": c}, ensure_ascii=False) + "\n"
+                for r, c in zip(dev_rows, ev["completions"], strict=True)
+            ),
+            encoding="utf-8",
+        )
         report[phase] = {
             "prompts": len(rows),
             "steps": res.get("total_steps"),
