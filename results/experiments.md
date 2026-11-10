@@ -2,7 +2,12 @@
 
 ## E1-run1 · 2026-11-10 · curriculum SFT (full) · tiny-aya-global · Kaggle T4 · account A (tanmay891)
 - kernel: tanmay891/indicfin-03-sft v2 · data: frozen splits (configs/FROZEN.json) · config: configs/sft.yaml
-- launched 01:44 automatically after the smoke run passed · results: pending
+- launched 01:44 automatically after the smoke run passed · wall ≈ 1h05 · GPU-h ≈ 1.1
+- stage1: 2583 rows, 162 steps, loss 0.21, 2.0k s · dev acc **0.273** (en .28 / hi .26 / hinglish .28) · format 0.99 · calc_ok 0.18 · abstain recall 0.70 · false-abstain 0.00
+- stage2: 1617 rows, 102 steps, loss 0.21, 1.3k s · dev acc 0.260 (en .28 / hi .26 / hinglish .24) · format 1.00 · calc_ok 0.15 · abstain recall 0.78 · false-abstain 0.00
+- by family (stage1 → stage2): gst_add .75→.79 · disc_single .38→.43 · si .24→.29 · gst_inc_base .33→.05 · disc_succ .05→.05 · ci .00→.05 · emi .10→.10
+- best = stage1 (by dev acc). Adapters saved in kernel output (sft_run/sft{1,2}/final); HF push not visible publicly yet — check
+- reading: format/abstention learned; errors are almost all wrong_value (arithmetic), calc_ok low → GRPO needed; stage 2 cost gst_inc_base
 
 ## SMOKE-sft-entrypoint · 2026-11-10 · Kaggle T4 · account A
 - kernel: indicfin-03-sft v1 (SMOKE=True: 5 steps/stage, 16 dev rows) · GPU-h ≈ 0.15
