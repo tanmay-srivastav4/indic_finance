@@ -1,10 +1,15 @@
 # Run log (newest first) — spec 9.5
 
-## E2-run2 VeRC-GRPO · launched 2026-11-10 18:15 · kernel indicfin-09-grpo-run2 · account A — results pending
-- base: SFT stage 1 · config configs/grpo2.yaml · data grpo2_{a,b,c} (A 120 · B 160 · C 480; family boost emi=3, ci=3, disc_succ=2)
-- changes vs run 1: num_generations 8 (32 completions/step), phase C 80 → 120 steps, + calc_correct_reward 0.2
-  (calc line correct against GOLD under the anti-gaming rule). Correctness share of max reward: 56% (A/B), 61% (C)
-- no separate smoke run (only generations/reward changed; first dev eval after phase A is the check)
+## E2-run2 VeRC-GRPO · 2026-11-10 18:15–~21:40 · kernel indicfin-09-grpo-run2 · account A · GPU-h ≈ 3.4
+- base: SFT stage 1 · config configs/grpo2.yaml · data grpo2_{a,b,c} (A 120 · B 160 · C 480; boost emi=3, ci=3, disc_succ=2)
+- changes vs run 1: num_generations 8, phase C 120 steps, + calc_correct_reward 0.2 · no separate smoke run
+- s/step A 64 · B 59 · C 54 · peak 7.2 GB · NaN 0 · frac zero-std groups A .62 · B .67 · C .35 (run 1: .25–1.0)
+- dev after A **0.327** (en .30 / hi .34 / hinglish .34) · calc_exec 0.853 · abstain .93 · false-abstain .016
+- dev after B 0.313 · calc_exec 0.853 · abstain .93
+- dev after C 0.300 (en/hi/hinglish .30) · calc_exec 0.847 · abstain .89 · false-abstain .008
+- by family after A: ci .10 · disc_succ .10 · si .38 · emi .14 (vs run 1 C: .05 · .00 · .33 · .14)
+- reading: run 1 C (0.320) vs run 2 A/C (0.327/0.300) are all within dev noise (±7); calc_correct reward mean .72–.81
+- adapter pushed = phase C: tanmay891/tiny-aya-indicfin-grpo-run2 @ 2181ef3; phase A/B adapters in kernel output
 
 ## NEW METRIC calc_exec_accuracy ("model + calculator") · 2026-11-10
 - answer = sandbox value of the model's own calc line when it evaluates, else the boxed answer; same verifier
