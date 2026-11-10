@@ -9,7 +9,7 @@ from indicfin.families import HELD_OUT
 from indicfin.generation.build import build, load_config
 from indicfin.generation.freeze import FROZEN, checksums
 
-TRAIN_SIDE = ("sft", "rl_pool", "dev")
+TRAIN_SIDE = ("sft", "rl_pool", "dev", "select")
 TESTS = ("test_infamily", "test_heldout", "test_abstain")
 
 
@@ -72,4 +72,6 @@ def test_frozen_checksums_unchanged():
     if not FROZEN.exists():
         pytest.skip("splits not frozen yet")
     frozen = json.loads(Path(FROZEN).read_text())["sha256"]
-    assert checksums(load_config()) == frozen, "generator/templates/config changed after freeze"
+    now = checksums(load_config())
+    # splits added after the freeze (e.g. select) are generated after the frozen ones and must not change them
+    assert {k: now[k] for k in frozen} == frozen, "generator/templates/config changed after freeze"

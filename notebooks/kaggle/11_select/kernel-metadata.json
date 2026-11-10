@@ -1,0 +1,16 @@
+{
+  "id": "tanmay891/indicfin-11-select",
+  "title": "indicfin-11-select",
+  "code_file": "select_eval.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": "true",
+  "enable_gpu": "true",
+  "enable_tpu": "false",
+  "enable_internet": "true",
+  "machine_shape": "",
+  "dataset_sources": ["tanmay891/indicfin-secrets", "tanmay891/indicfin-code"],
+  "competition_sources": [],
+  "kernel_sources": ["tanmay891/indicfin-03-sft", "tanmay891/indicfin-05-grpo", "tanmay891/indicfin-09-grpo-run2"],
+  "model_sources": []
+}

@@ -12,3 +12,6 @@ splits:
   test_infamily: {groups: 150,  families: train,   unanswerable: 0.0}                    # 450 rows, 150/lang
   test_heldout:  {groups: 50,   families: heldout, unanswerable: 0.0}                    # 150 rows
   test_abstain:  {groups: 34,   families: train,   unanswerable: 1.0}                    # 102 rows
+  # added 10 Nov after the freeze, generated AFTER all splits above (they stay byte-identical): model selection
+  # between close checkpoints (dev n=150 is too noisy). Same use rules as dev; never trained on.
+  select:        {groups: 150,  families: train,   unanswerable: 0.15}                   # 450 rows
