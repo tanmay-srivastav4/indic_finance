@@ -58,7 +58,7 @@ def _sample(adapter: str, jobs_path: str, out: str, max_new_tokens: int) -> None
     from indicfin.evaluation.generate import generate
     from indicfin.training.sft import _load_adapter
 
-    js = [json.loads(x) for x in Path(jobs_path).read_text(encoding="utf-8").splitlines()]
+    js = [json.loads(x) for x in Path(jobs_path).read_text(encoding="utf-8").split("\n") if x]
     model, tok = _load_adapter(adapter, 768)
     FastLanguageModel.for_inference(model)
     with open(out, "w", encoding="utf-8") as fh:

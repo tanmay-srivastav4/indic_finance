@@ -34,7 +34,7 @@ def main() -> None:
     for model_name in dict.fromkeys(j["model"] for j in jobs):  # load each model once
         model, tok = _load(model_name)
         for j in (j for j in jobs if j["model"] == model_name):
-            rows = [json.loads(x) for x in Path(j["rows"]).read_text(encoding="utf-8").splitlines()]
+            rows = [json.loads(x) for x in Path(j["rows"]).read_text(encoding="utf-8").split("\n") if x]
             comps = generate(model, tok, rows, j.get("max_new_tokens", 400), batch_size=16)
             Path(j["out"]).write_text(
                 "".join(

@@ -72,12 +72,20 @@ def _draw(pool: list[dict], level: str, n: int, rng: random.Random, phase: str, 
 
 
 def build_phase(
-    pool: list[dict], phase: str, size: int, seed: int, boost: dict[str, float] | None = None
+    pool: list[dict],
+    phase: str,
+    size: int,
+    seed: int,
+    boost: dict[str, float] | None = None,
+    extra: list[dict] | None = None,
+    extra_share: float = 0.0,
 ) -> list[dict]:
+    """`extra` (e.g. GSM8K replay records) fills `extra_share` of the phase as unguided prompts (E3)."""
     rng = random.Random(f"{seed}-{phase}")
-    rows: list[dict] = []
+    n_extra = round(size * extra_share) if extra else 0
+    rows: list[dict] = [guided_row(r, 0, phase) for r in rng.sample(extra, n_extra)] if n_extra else []
     for level, share in MIX[phase].items():
-        rows += _draw(pool, level, round(size * share), rng, phase, boost)
+        rows += _draw(pool, level, round((size - n_extra) * share), rng, phase, boost)
     rng.shuffle(rows)
     en = sum(r["language"] == "en" for r in rows) / max(len(rows), 1)
     assert en >= MIN_ENGLISH, f"phase {phase}: English share {en:.2f} < {MIN_ENGLISH}"
@@ -93,16 +101,19 @@ def main() -> None:
     ap.add_argument("--pass_counts", help="difficulty-filter output (pass_counts.json); restricts and tags the pool")
     ap.add_argument("--boost", default="", help="family sampling weights, e.g. emi=3,ci=2")
     ap.add_argument("--name", default="grpo", help="output file prefix: <out>/<name>_<phase>.jsonl")
+    ap.add_argument("--extra", help="jsonl of extra records (GSM8K replay) mixed in as unguided prompts")
+    ap.add_argument("--extra_share", type=float, default=0.0)
     a = ap.parse_args()
     boost = {k: float(v) for k, v in (x.split("=") for x in a.boost.split(",") if x)}
-    pool = [json.loads(x) for x in Path(a.pool).read_text(encoding="utf-8").splitlines()]
+    extra = [json.loads(x) for x in Path(a.extra).read_text(encoding="utf-8").split("\n") if x] if a.extra else None
+    pool = [json.loads(x) for x in Path(a.pool).read_text(encoding="utf-8").split("\n") if x]
     if a.pass_counts:
         from indicfin.training.difficulty import apply
 
         pool = apply(pool, json.loads(Path(a.pass_counts).read_text(encoding="utf-8")))
     for part in a.sizes.split(","):
         phase, size = part.split("=")
-        rows = build_phase(pool, phase, int(size), a.seed, boost)
+        rows = build_phase(pool, phase, int(size), a.seed, boost, extra, a.extra_share)
         out = Path(a.out) / f"{a.name}_{phase}.jsonl"
         out.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8")
         print(out, len(rows))

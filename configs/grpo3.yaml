@@ -1,0 +1,29 @@
+# E3 = run-2 settings from the SFT-3 (finance + 25% GSM8K) adapter, 20% GSM8K prompts per phase (grpo3_*).
+# VeRC-GRPO run 2: 8 generations, longer phase C (120 steps), calc_correct_reward, EMI/CI/disc_succ boosted
+# in the phase sets (data/grpo2_*.jsonl). Run 1 config: configs/grpo.yaml.
+# VeRC-GRPO (spec 8.5). AlignTune create_rl_trainer(algorithm="grpo", backend="unsloth").
+model: CohereLabs/tiny-aya-global
+phases:
+  a: {steps: 30, max_completion_length: 256, rewards: {correctness_reward: 1.0, format_reward: 0.1, calc_reward: 0.1, calc_correct_reward: 0.2, process_reward: 0.3, language_reward: 0.1}}
+  b: {steps: 40, max_completion_length: 256, rewards: {correctness_reward: 1.0, format_reward: 0.1, calc_reward: 0.1, calc_correct_reward: 0.2, process_reward: 0.3, language_reward: 0.1}}
+  c: {steps: 120, max_completion_length: 320, rewards: {correctness_reward: 1.0, format_reward: 0.1, calc_reward: 0.1, calc_correct_reward: 0.2, process_reward: 0.15, language_reward: 0.1}}
+train:
+  num_generations: 8
+  batch_size: 4                    # completions per device step
+  gradient_accumulation_steps: 8   # => 32 completions = 4 prompts x 8 generations per optimizer step
+  learning_rate: 5.0e-6
+  beta: 0.0   # spec 0.04; smoke showed KL~1.0 at step 1 => Unsloth's GRPO uses the BASE model (adapter off) as
+              # reference, which would pull the policy back from SFT. beta 0 (DAPO/Dr.GRPO style) removes that drag.
+  epsilon: 0.2
+  epsilon_high: 0.28
+  loss_type: grpo
+  scale_rewards: group
+  mask_truncated_completions: true
+  temperature: 0.9
+  top_p: 1.0
+  precision: fp16
+  lora: {r: 32, alpha: 64, dropout: 0.05}
+  seed: 42
+# AlignTune 0.1.32 derives max_completion_length = 0.4 * max_seq_length, so we set
+# max_seq_length = max_completion_length / 0.4 (320 -> 800, 256 -> 640).
+hf_repo: tanmay891/tiny-aya-indicfin-grpo-run3   # LoRA adapter only (CC-BY-NC)
