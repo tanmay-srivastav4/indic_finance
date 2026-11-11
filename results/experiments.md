@@ -1,5 +1,19 @@
 # Run log (newest first) — spec 9.5
 
+## SELECT + GSM8K · 2026-11-10 22:50–01:25 · kernel indicfin-11-select v1 · account A · GPU-h ≈ 5.1 (2 T4)
+- generation finished for all 14 jobs; the in-kernel scoring cell crashed on 1 GSM8K-Hi gold written `### 27`
+  (fixed in the notebook); scored locally from the saved outputs (that item skipped: GSM8K-Hi n=249)
+- **select (n=450, 105 unanswerable)**: acc · model+calculator · abstain recall · false-abstain · answerable-only acc
+  - SFT      0.407 · 0.842 · 0.876 · 0.003 · 0.264
+  - GRPO1 C  0.409 · 0.849 · 0.924 · 0.009 · 0.252
+  - GRPO2 A  0.436 · 0.847 · 0.952 · 0.023 · 0.278
+  - GRPO2 C  0.431 · 0.856 · 0.943 · 0.009 · 0.275
+- paired vs SFT (bootstrap 10k, McNemar): GRPO2 A +2.9 pts [1.3, 4.7] p=0.002 · GRPO2 C +2.4 [0.0, 4.9] p=0.07 · GRPO1 C +0.2 (n.s.)
+- reading: GRPO gain is mostly abstention (88% → 94–95%); answerable-only accuracy ~flat (26–28%); model+calculator ~85% for all
+- **GSM8K regression** (250 each, greedy, same system prompt): acc en / hi
+  - base 0.696 / 0.562 · SFT 0.560 / 0.470 · GRPO1 C 0.540 / 0.446 · GRPO2 A 0.564 / 0.442 · GRPO2 C 0.568 / 0.450
+  - **−13 pts en, −11 pts hi vs base, caused by SFT** (GRPO ~neutral after it); spurious INSUFFICIENT on GSM8K-hi 5 (base) → 10–18
+
 ## E2-run2 VeRC-GRPO · 2026-11-10 18:15–~21:40 · kernel indicfin-09-grpo-run2 · account A · GPU-h ≈ 3.4
 - base: SFT stage 1 · config configs/grpo2.yaml · data grpo2_{a,b,c} (A 120 · B 160 · C 480; boost emi=3, ci=3, disc_succ=2)
 - changes vs run 1: num_generations 8, phase C 120 steps, + calc_correct_reward 0.2 · no separate smoke run
