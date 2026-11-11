@@ -56,9 +56,14 @@ def samples(records: list[dict], outputs: list[dict]):
 
     by_id = {o["id"]: o["completion"] for o in outputs}
     return [
-        Sample(input=r["question"], target=str(r["target"]["value"]), id=r["id"],
-               task=f'{r["task_family"]}/{r["language"]}' + ("" if r["answerable"] else "/unanswerable"),
-               metadata={"record": r}, actual_output=by_id[r["id"]])
+        Sample(
+            input=r["question"],
+            target=str(r["target"]["value"]),
+            id=r["id"],
+            task=f"{r['task_family']}/{r['language']}" + ("" if r["answerable"] else "/unanswerable"),
+            metadata={"record": r},
+            actual_output=by_id[r["id"]],
+        )
         for r in records
         if r["id"] in by_id
     ]
@@ -67,9 +72,16 @@ def samples(records: list[dict], outputs: list[dict]):
 def run(records: list[dict], runs: dict[str, list[dict]], baseline: str | None = None) -> dict:
     import auditkit as ak
 
-    results = {name: ak.evaluate(samples(records, outs), model="precomputed", scorers=scorers(), cache=False,
-                                 experiment_name=f"indicfin-{name}")
-               for name, outs in runs.items()}
+    results = {
+        name: ak.evaluate(
+            samples(records, outs),
+            model="precomputed",
+            scorers=scorers(),
+            cache=False,
+            experiment_name=f"indicfin-{name}",
+        )
+        for name, outs in runs.items()
+    }
     report = {"runs": {n: r.summary() if hasattr(r, "summary") else str(r) for n, r in results.items()}}
     if baseline:
         report["vs_" + baseline] = {}
