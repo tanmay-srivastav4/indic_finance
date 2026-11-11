@@ -141,6 +141,7 @@ def run(
     model = tok = None
     if resume_from:
         model, tok = _load_adapter(resume_from, t["max_seq_length"])
+    Path(out_dir).mkdir(parents=True, exist_ok=True)
     report = {}
     for stage in stages:
         rows = stage_rows(sft_rows, stage, cfg["seed"], **cfg["stage2"])
