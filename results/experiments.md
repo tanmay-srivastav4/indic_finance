@@ -10,13 +10,29 @@
   ('26357s', '12571++.65'); 0 correct verdicts with >1 number in the box; near misses inspected are true
   arithmetic errors (e.g. 1507.44 vs gold 1508.44, tol 0.75)
 
-## E3 forgetting fix · launched 2026-11-11 10:30 · kernel indicfin-12-e3 v3 · account A — results pending
+## E3 forgetting fix · 2026-11-11 10:30–~16:45 · kernel indicfin-12-e3 v3 · account A · GPU-h ≈ 8 (2 T4 part-time)
 - data: GSM8K train → our format, verifier-gated in CuratorKIT (preprocessing_fn) + minhash dedup + provenance:
   5574/7473 kept → 1000 for SFT, 4574 for GRPO prompts
-- SFT-3 (configs/sft3.yaml): from base, one stage on all finance tiers incl. EMI (3004) + 1000 GSM8K = 4004 rows
-- GRPO-3 (configs/grpo3.yaml = run-2 settings) from SFT-3; grpo3_{a,b,c}: 20% GSM8K unguided prompts per phase
-- eval in-kernel: select + GSM8K-en/hi (250) for SFT-3 and GRPO-3 C; adapters → tiny-aya-indicfin-sft3 / -grpo-run3
-- smoke v1 failed (sft.run did not create out_dir; fixed), smoke v2 passed end to end
+- SFT-3: from base, one stage, all finance tiers incl. EMI + 1000 GSM8K (4004 rows, 251 steps, loss 0.33)
+- GRPO-3: run-2 settings from SFT-3, 20% GSM8K prompts per phase; s/step A 62 · B 59 · C 58
+- adapters: tanmay891/tiny-aya-indicfin-sft3, tanmay891/tiny-aya-indicfin-grpo-run3
+- **select (n=450)**: acc · model+calculator · abstain · false-abstain
+  - SFT-3   0.391 · 0.962 · 0.876 · 0.000
+  - GRPO-3 C 0.404 · **0.973** · 0.924 · 0.003   (GRPO2 C: 0.431 · 0.856 · 0.943 · 0.009)
+  - AuditKIT paired vs GRPO2 C: accuracy −2.7 pts (p=0.10, n.s.); model+calculator **+11.8 pts (p=0.001)**
+  - model+calculator by family: EMI **0.00 → 0.94** (SFT/GRPO2 never saw EMI SFT data; SFT-3 did), CI .82 → .98
+- **GSM8K not recovered**: acc en / hi — base .696/.562 · GRPO2 C .568/.450 · SFT-3 .512/.426 · GRPO-3 C .520/.458
+  - diagnosis: our format makes answers ~3x shorter on GSM8K (base 600 chars vs ours 200–310); base rarely writes a
+    calc line (6%); ours always does and the single composed formula is often wrong on multi-step word problems
+    (model+calc < model-only for ours). The regression comes from the compressed answer format, not the finance-only data,
+    so GSM8K replay in the same terse format did not help
+- smoke v1 failed (sft.run did not create out_dir; fixed), smoke v2 passed
+
+## BhashaBench-Finance external · 2026-11-11 · kernel indicfin-14-bbf-eval · account A
+- 500 real exam quant MCQs (250 en + 250 hi; 59 money); score = boxed number nearest the right option (±0.5%)
+- acc (en / hi / money): base 0.080 (.084/.076/.153) · SFT 0.128 (.120/.136/.085) · GRPO2 C 0.118 (.120/.116/.051)
+- all low (hard exam aptitude questions; ~100/500 answered INSUFFICIENT by every model incl. base); ours > base overall
+  (+4–5 pts, Hindi 7.6 → 13.6) but money slice (n=59) lower than base
 
 ## AuditKIT harness · 2026-11-11
 - src/indicfin/evaluation/harness.py: verifier metrics as AuditKIT scorers on saved generations (model="precomputed")
