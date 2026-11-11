@@ -188,10 +188,34 @@ executes it.
 
 - **Accuracy:** 98.9% in-family with the calculator vs 12.4% for the base model the same way.
 - **Tokens:** answers average 165 characters vs 512 for the base model — about **3× fewer output tokens** per query.
-- **Cost (self-hosted):** cost per 1k queries = 1000 × tokens per query / (tokens/s × 3600) × GPU $/h. Measured on a
-  Kaggle T4 with plain HF `generate`, batch 16 (no vLLM), our evaluation ran at roughly 0.3 questions/s per GPU.
-  [TODO before submission: insert measured tokens/s from the throughput run, a dated T4 price and a dated API price for
-  a hosted model, and the 1M-queries/month comparison.]
+- **Measured throughput** (one T4, 4-bit, plain HF `generate`, no vLLM; 96 `select` questions, ~520 input tokens):
+
+  | | Output tokens / answer | Latency (batch 1) | Throughput (batch 16) |
+  |---|---|---|---|
+  | Final model | 71 | 9.8 s | 0.75 questions/s |
+  | Base Tiny Aya | 191–203 | 14.4 s | 0.36 questions/s |
+
+- **Cost per 1M queries/month.** Self-hosted = queries / throughput × GPU price; API = input tokens × input price +
+  output tokens × output price. Prices are list prices checked on 12 Nov 2026: NVIDIA T4 on Google Cloud $0.35 per
+  GPU-hour on-demand; GPT-5 mini $0.25 / $2.00 per 1M input / output tokens; Cohere Command A $2.50 / $10.00 (as
+  listed by trackers citing Cohere's docs). API rows assume the same ~520-token prompt and a 200-token answer
+  (1,000 tokens if the model spends hidden reasoning tokens).
+
+  | Option | Per 1k queries | Per 1M queries / month |
+  |---|---|---|
+  | **Our final model, self-hosted on 1 T4** | **$0.13** | **~$130** (≈372 T4-hours; fits on one GPU running about half the month) |
+  | Base Tiny Aya, self-hosted | $0.27 | ~$270 |
+  | GPT-5 mini API | $0.53 – $2.13 | ~$530 – $2,130 |
+  | Cohere Command A API | $3.30 – $11.30 | ~$3,300 – $11,300 |
+
+  *Caveat:* we did not run a closed-model accuracy reference, so the API rows are a cost comparison, not a quality
+  comparison. Our claim is narrower: a 3B model that writes a checkable formula, plus a 50-line sandbox, answers this
+  task at 98.9% (in-family) for about a quarter of the cheapest API's cost, on hardware that stays in-house — useful
+  where data cannot leave the premises (banks, NBFCs, government counters). vLLM batching would cut the self-hosted
+  cost further; we did not measure it.
+- **A bug the throughput run caught:** the loaded generation config's end-of-sequence id differed from Tiny Aya's
+  end-of-turn token, so generation ran to the 400-token limit after every answer (scores unaffected; 10× slower).
+  Passing the end-of-turn ids explicitly fixed it; all speed numbers above use the fix.
 
 ## 9. Limitations
 

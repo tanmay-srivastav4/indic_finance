@@ -29,6 +29,10 @@ Same system prompt and greedy decoding for every system; scored with our verifie
 | BhashaBench-Finance exam MCQs (500, external) | 8.0% | 9.2% | |
 | GSM8K English / Hindi (250 each, external) | 69.6% / 56.2% | 52.0% / 45.8% | regression (see §8) |
 
+**Cost (ROI):** self-hosted on one T4 (4-bit, HF generate): 71 output tokens and 9.8 s per answer, 0.75 questions/s
+at batch 16 → about **$130 per 1M queries** (T4 $0.35/h), vs ~$530–2,130 for GPT-5 mini and ~$3,300+ for Command A at
+list prices (12 Nov 2026). `results/metrics/throughput.json`.
+
 **Main finding:** the model almost always writes the right formula (98.9%) but its mental arithmetic slips
 (354 of 359 in-family errors have a correct formula). Executing the `calc:` line fixes that.
 
@@ -152,11 +156,10 @@ Chosen on the `select` split (decided before the test run): model + calculator 9
 
 ## 10. Still open before submission (13 Nov)
 
-1. ROI numbers from the throughput run (`notebooks/kaggle/17_throughput`) into the article and abstract.
-2. HF Space: create on the website (or via hackathon credits), add the `HF_TOKEN` secret, then upload `app/`.
-3. Add test splits + CuratorKIT provenance to `indicfin-data`.
-4. File toolkit issues on GitHub (needs approval), link them in the article.
-5. Publish the HF Article; fill and submit the form.
+1. HF Space: create on the website (or via hackathon credits), add the `HF_TOKEN` secret, then upload `app/`.
+2. Add test splits + CuratorKIT provenance to `indicfin-data`.
+3. File toolkit issues on GitHub (needs approval), link them in the article.
+4. Publish the HF Article; fill and submit the form.
 
 ## 11. Reproduce
 

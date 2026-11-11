@@ -1,5 +1,14 @@
 # Run log (newest first) — spec 9.5
 
+## THROUGHPUT / ROI · 2026-11-12 · kernels indicfin-17-throughput v1/v2, indicfin-18-stop · account A
+- v1: final model ran to max_new_tokens (400) on every answer; kernel 18 showed it emits <|END_RESPONSE|>
+  <|END_OF_TURN_TOKEN|> correctly but generation_config eos id (3) != tokenizer end-of-turn (6) → repeated
+  <|END_OF_TURN_TOKEN|>. Decoded answers unaffected (scores stand); fixed with explicit stop_ids in generate()
+- v2 (fixed), T4 4-bit HF generate, 96 select questions, ~520 input tokens: final 71 out tokens/answer, 9.8 s
+  latency, 0.75 q/s at batch 16 · base 191–203 tokens, 14.4 s, 0.36 q/s
+- ROI (T4 $0.35/h GCP on-demand; GPT-5 mini $0.25/$2.00; Command A $2.50/$10.00 per 1M; checked 12 Nov 2026):
+  final ~$130 per 1M queries · base ~$270 · GPT-5 mini ~$530–2,130 · Command A ~$3,300–11,300
+
 ## FINAL EVALUATION (test splits, run once) · 2026-11-11 20:03–~23:20 · kernel indicfin-15-final · account A
 - systems: E0 base (same system prompt, 0-shot), E1 SFT, E2b RFT, E2 GRPO run 2 C, E3 SFT-3, final GRPO-3 C
 - splits: test_infamily 450 (answerable only) · test_heldout 150 (2 unseen families) · test_abstain 102 · BhashaBench 500

@@ -31,7 +31,8 @@ paired bootstrap tests. Final model vs base:
 
 The model learned *what to compute*; the 3B model's mental arithmetic is what still fails (354 of 359 in-family errors
 have the right formula). Executing the `calc:` line — a 50-line sandbox — turns that into a reliable answer, and the
-answers are about 3× shorter than the base model's. ROI: [one line from the throughput run, filled before submission].
+answers are about 3× shorter than the base model's. Self-hosted on one T4 it costs ~$130 per million queries (0.75
+questions/s), versus ~$530+ for a small commercial API at list prices.
 
 **What did not work, reported honestly.** On the test sets GRPO's gain over its SFT start is in abstention, not boxed
 accuracy; rejection-sampling fine-tuning gave no gain. Specialising the answer format cost general maths (GSM8K
