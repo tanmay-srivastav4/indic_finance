@@ -1,5 +1,10 @@
 # Run log (newest first) — spec 9.5
 
+## MODEL FREEZE · 2026-11-11 ~17:30 · **final = GRPO-3 phase C** (tanmay891/tiny-aya-indicfin-grpo-run3)
+- chosen on select (n=450), decided by the user: model+calculator 0.973 (+11.8 vs GRPO2 C, p=0.001), EMI formula
+  learned, lowest false-abstain; model-only accuracy level with GRPO2 C (−2.7, p=0.10, n.s.)
+- test splits evaluated once, after this entry (kernel indicfin-15-final)
+
 ## VERIFIER AUDIT (spec 7.1 gate) · 2026-11-11 · **PASSED**
 - fixture tests/fixtures/verifier_audit.jsonl: 399 labelled cases (24 answerable + 9 unanswerable dev records x
   formats), en/hi/hinglish: plain, ₹ + Indian grouping, Rs. …/-, INR + Western grouping, LaTeX 	ext{₹}, rupees /
