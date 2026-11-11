@@ -1,5 +1,17 @@
 # Run log (newest first) — spec 9.5
 
+## E3 forgetting fix · launched 2026-11-11 10:30 · kernel indicfin-12-e3 v3 · account A — results pending
+- data: GSM8K train → our format, verifier-gated in CuratorKIT (preprocessing_fn) + minhash dedup + provenance:
+  5574/7473 kept → 1000 for SFT, 4574 for GRPO prompts
+- SFT-3 (configs/sft3.yaml): from base, one stage on all finance tiers incl. EMI (3004) + 1000 GSM8K = 4004 rows
+- GRPO-3 (configs/grpo3.yaml = run-2 settings) from SFT-3; grpo3_{a,b,c}: 20% GSM8K unguided prompts per phase
+- eval in-kernel: select + GSM8K-en/hi (250) for SFT-3 and GRPO-3 C; adapters → tiny-aya-indicfin-sft3 / -grpo-run3
+- smoke v1 failed (sft.run did not create out_dir; fixed), smoke v2 passed end to end
+
+## AuditKIT harness · 2026-11-11
+- src/indicfin/evaluation/harness.py: verifier metrics as AuditKIT scorers on saved generations (model="precomputed")
+- reproduces select: SFT 0.4067, GRPO2 C 0.4311; AuditKIT paired bootstrap: +2.4 pts, p=0.054 (not significant)
+
 ## SELECT + GSM8K · 2026-11-10 22:50–01:25 · kernel indicfin-11-select v1 · account A · GPU-h ≈ 5.1 (2 T4)
 - generation finished for all 14 jobs; the in-kernel scoring cell crashed on 1 GSM8K-Hi gold written `### 27`
   (fixed in the notebook); scored locally from the saved outputs (that item skipped: GSM8K-Hi n=249)
