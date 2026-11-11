@@ -1,0 +1,16 @@
+{
+  "id": "tanmay891/indicfin-17-throughput",
+  "title": "indicfin-17-throughput",
+  "code_file": "throughput.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": "true",
+  "enable_gpu": "true",
+  "enable_tpu": "false",
+  "enable_internet": "true",
+  "machine_shape": "",
+  "dataset_sources": ["tanmay891/indicfin-secrets", "tanmay891/indicfin-code"],
+  "competition_sources": [],
+  "kernel_sources": ["tanmay891/indicfin-12-e3"],
+  "model_sources": []
+}
