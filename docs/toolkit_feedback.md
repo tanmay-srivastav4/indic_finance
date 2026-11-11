@@ -32,6 +32,24 @@ trl 1.7.1, unsloth 2026.7.2, Kaggle T4. Each item gets a GitHub issue on Lexsi-L
 5. **Import-order warning cannot be silenced by the user.** `aligntune._imports` warns "Unsloth should be imported
    before transformers" even when the notebook imports `unsloth` first, because AlignTune imports transformers itself.
 
+6. **Unsloth GRPO uses the base model as the KL reference when continuing from a LoRA adapter.**
+   Starting GRPO from our SFT adapter, the logged KL was ~1.0 at step 1 (it should be ~0 when the policy equals the
+   reference). Plain TRL 1.7.1 copies a pre-trained adapter into a frozen "ref" adapter; under the Unsloth backend the
+   reference behaves like adapters-disabled. *Workaround:* beta 0. *Suggestion:* document it, or create the ref
+   adapter as TRL does.
+
+## CuratorKIT
+
+- `preprocessing_fn` returning a `DataSample` or `None` made it easy to plug in our own verifier as a numeric gate;
+  rejections land in `rejected.jsonl` as `preprocessing_fn_returned_none` — a way to attach our own rejection reason
+  would make the provenance more useful.
+
+## AuditKIT
+
+- `evaluate(..., model="precomputed")` + `@scorer(direction=...)` made our verifier a first-class metric with no
+  model in the loop, and `compare(...).significance()` gave paired bootstrap p-values directly. The `Sample` class is
+  exported from `auditkit` but not `auditkit.types` (we first looked there).
+
 ## Kaggle (environment, not a Lexsi toolkit)
 
 - Kaggle Secrets are unreachable from kernels pushed with `kaggle kernels push`
