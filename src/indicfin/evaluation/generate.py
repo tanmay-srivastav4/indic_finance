@@ -25,6 +25,18 @@ def calc_executed(completion) -> str:
     return BOX.sub("", text) + f"\n\\boxed{{{value:.2f}}}"
 
 
+def stop_ids(tokenizer) -> list[int]:
+    """Token ids that end an answer. Tiny Aya ends a turn with <|END_RESPONSE|><|END_OF_TURN_TOKEN|>, but the loaded
+    generation_config's eos id differs from the tokenizer's end-of-turn id, so without these generate() repeats
+    <|END_OF_TURN_TOKEN|> up to max_new_tokens (found by the throughput run: 400 tokens vs ~26)."""
+    ids = {tokenizer.eos_token_id}
+    for t in ("<|END_OF_TURN_TOKEN|>", "<|END_RESPONSE|>"):
+        i = tokenizer.convert_tokens_to_ids(t)
+        if isinstance(i, int) and i != tokenizer.unk_token_id:
+            ids.add(i)
+    return sorted(i for i in ids if i is not None)
+
+
 def chat(question: str, shots: list[tuple[str, str]] = ()) -> list[dict]:
     """System prompt, optional few-shot (question, solution) turns, then the question."""
     m = messages(question)
@@ -62,6 +74,7 @@ def generate(
                 **enc,
                 max_new_tokens=max_new_tokens,
                 pad_token_id=tokenizer.pad_token_id,
+                eos_token_id=stop_ids(tokenizer),
                 **(
                     {"do_sample": True, "temperature": temperature, "top_p": 1.0, "num_return_sequences": n}
                     if temperature

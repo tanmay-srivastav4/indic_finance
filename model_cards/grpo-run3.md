@@ -58,8 +58,14 @@ model = PeftModel.from_pretrained(AutoModelForCausalLM.from_pretrained(base, dev
 msgs = [{"role": "system", "content": SYSTEM_PROMPT},
         {"role": "user", "content": "₹2,00,000 का लोन 12% सालाना ब्याज पर 24 महीने के लिए है। EMI कितनी होगी?"}]
 ids = tok.apply_chat_template(msgs, add_generation_prompt=True, return_tensors="pt").to(model.device)
-print(tok.decode(model.generate(ids, max_new_tokens=400, do_sample=False)[0, ids.shape[1]:], skip_special_tokens=True))
+stop = [tok.convert_tokens_to_ids(t) for t in ("<|END_OF_TURN_TOKEN|>", "<|END_RESPONSE|>")]  # needed: see note
+out = model.generate(ids, max_new_tokens=400, do_sample=False, eos_token_id=stop)
+print(tok.decode(out[0, ids.shape[1]:], skip_special_tokens=True))
 ```
+
+**Note:** pass these stop ids. The loaded `generation_config` end-of-sequence id differs from Tiny Aya's end-of-turn
+token, so without them generation repeats `<|END_OF_TURN_TOKEN|>` until `max_new_tokens` (the visible answer is the
+same, but ~10x slower).
 
 ## Training
 

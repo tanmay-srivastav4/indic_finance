@@ -15,7 +15,7 @@ from decimal import Decimal
 from pathlib import Path
 
 from indicfin.calc.sandbox import calc_ok, evaluate, extract_calc
-from indicfin.evaluation.generate import calc_executed
+from indicfin.evaluation.generate import calc_executed, stop_ids
 from indicfin.prompts import messages
 from indicfin.verifier.normalize import INSUFFICIENT, ascii_digits, parse_answer
 from indicfin.verifier.verify import extract_boxes, verify
@@ -62,7 +62,9 @@ def generate(question: str) -> str:
     text = tok.apply_chat_template(messages(question), add_generation_prompt=True, tokenize=False)
     enc = tok(text, return_tensors="pt", add_special_tokens=False).to(model.device)
     with torch.no_grad():
-        out = model.generate(**enc, max_new_tokens=400, do_sample=False, pad_token_id=tok.eos_token_id)
+        out = model.generate(
+            **enc, max_new_tokens=400, do_sample=False, pad_token_id=tok.eos_token_id, eos_token_id=stop_ids(tok)
+        )
     return tok.decode(out[0, enc["input_ids"].shape[1] :], skip_special_tokens=True)
 
 

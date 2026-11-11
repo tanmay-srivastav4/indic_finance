@@ -1,0 +1,16 @@
+{
+  "id": "tanmay891/indicfin-18-stop",
+  "title": "indicfin-18-stop",
+  "code_file": "stop.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": "true",
+  "enable_gpu": "true",
+  "enable_tpu": "false",
+  "enable_internet": "true",
+  "machine_shape": "",
+  "dataset_sources": ["tanmay891/indicfin-secrets", "tanmay891/indicfin-code"],
+  "competition_sources": [],
+  "kernel_sources": ["tanmay891/indicfin-12-e3", "tanmay891/indicfin-03-sft"],
+  "model_sources": []
+}

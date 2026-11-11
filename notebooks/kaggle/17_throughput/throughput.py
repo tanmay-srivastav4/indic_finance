@@ -8,7 +8,7 @@
 
 # %% [markdown]
 # # indicfin 17: throughput for ROI (spec 10). Final adapter vs base, Kaggle T4, plain HF generate (4-bit, as evaluated).
-# 96 `select` questions (not test), batch 1 (latency) and batch 16 (throughput); output tokens counted exactly.
+# v2: with explicit stop ids (v1 showed generation never stopped). 96 `select` questions (not test), batch 1 (latency) and batch 16 (throughput); output tokens counted exactly.
 
 # %%
 import glob, json, os, subprocess, sys, time
@@ -23,6 +23,7 @@ sys.path.insert(0, root + "/src")
 import torch
 from unsloth import FastLanguageModel
 
+from indicfin.evaluation.generate import stop_ids
 from indicfin.prompts import messages
 
 rows = [json.loads(x) for x in open(glob.glob("/kaggle/input/**/select.jsonl", recursive=True)[0], encoding="utf-8").read().split("\n") if x][:96]
@@ -44,9 +45,10 @@ def bench(name, path):
         for i in range(0, len(texts) if bs > 1 else 24, bs):
             enc = tok(texts[i : i + bs], return_tensors="pt", padding=True, add_special_tokens=False).to("cuda")
             with torch.no_grad():
-                g = model.generate(**enc, max_new_tokens=400, do_sample=False, pad_token_id=tok.pad_token_id)
+                g = model.generate(**enc, max_new_tokens=400, do_sample=False, pad_token_id=tok.pad_token_id,
+                                   eos_token_id=stop_ids(tok))
             new = g[:, enc["input_ids"].shape[1]:]
-            n_out += int((new != tok.pad_token_id).sum())
+            n_out += int(sum(((row != tok.pad_token_id) & ~torch.isin(row, torch.tensor(stop_ids(tok), device=row.device))).sum() for row in new))
             n_in += int(enc["attention_mask"].sum())
         torch.cuda.synchronize()
         dt = time.time() - t0
