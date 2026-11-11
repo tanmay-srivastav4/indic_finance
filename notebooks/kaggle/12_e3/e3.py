@@ -13,7 +13,7 @@
 # GPU0 trains; GPU1 evaluates SFT-3 (select + GSM8K-en/hi) while GRPO-3 runs; then both GPUs evaluate GRPO-3.
 
 # %% Settings
-SMOKE = True
+SMOKE = False
 
 # %% Setup
 import gc, glob, json, logging, os, random, subprocess, sys, time
