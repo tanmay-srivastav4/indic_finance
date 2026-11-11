@@ -1,0 +1,102 @@
+{"id": "gst_add-002951-en", "completion": "The question does not give the GST rate, so the answer cannot be calculated.\n\\boxed{INSUFFICIENT}"}
+{"id": "gst_add-002951-hi", "completion": "प्रश्न में GST की दर का उल्लेख नहीं है, इसलिए उत्तर की गणना नहीं की जा सकती।\n\\boxed{INSUFFICIENT}"}
+{"id": "gst_add-002951-hinglish", "completion": "Question mein GST rate nahi diya gaya hai, isliye answer calculate nahi ho sakta.\n\\boxed{INSUFFICIENT}"}
+{"id": "disc_single-002952-en", "completion": "The question does not give the discount percentage, so the answer cannot be calculated.\n\\boxed{INSUFFICIENT}"}
+{"id": "disc_single-002952-hi", "completion": "प्रश्न में छूट का प्रतिशत या छूट की राशि का उल्लेख नहीं है, इसलिए उत्तर की गणना नहीं की जा सकती।\n\\boxed{INSUFFICIENT}"}
+{"id": "disc_single-002952-hinglish", "completion": "Question mein discount percentage nahi diya gaya hai, isliye answer calculate nahi ho sakta.\n\\boxed{INSUFFICIENT}"}
+{"id": "si-002953-en", "completion": "1. Interest per year = 74800 × 13/100 = 9,544\n2. Total interest = 9544 × 3 = 28,632\ncalc: 74800*13*3/100\n\\boxed{28632}"}
+{"id": "si-002953-hi", "completion": "प्रश्न में समय अवधि का उल्लेख नहीं है, इसलिए उत्तर की गणना नहीं की जा सकती।\n\\boxed{INSUFFICIENT}"}
+{"id": "si-002953-hinglish", "completion": "1. Saal ka interest = 74800 × 13/100 = 9,544\n2. Total interest = 9544 × 13/100 = 1,24,72\ncalc: 74800*13*13/100\n\\boxed{124972}"}
+{"id": "gst_inc_base-002954-en", "completion": "The question does not give the GST rate, so the answer cannot be calculated.\n\\boxed{INSUFFICIENT}"}
+{"id": "gst_inc_base-002954-hi", "completion": "प्रश्न में GST की दर का उल्लेख नहीं है, इसलिए उत्तर की गणना नहीं की जा सकती।\n\\boxed{INSUFFICIENT}"}
+{"id": "gst_inc_base-002954-hinglish", "completion": "1. 1 + GST rate = 1 + 18/100 = 1.18\n2. GST se pehle price = 88347/1.18 = 75,240.54\ncalc: 88347/(1+18/100)\n\\boxed{75240.54}"}
+{"id": "disc_succ-002955-en", "completion": "The question does not give the second discount percentage, so the answer cannot be calculated.\n\\boxed{INSUFFICIENT}"}
+{"id": "disc_succ-002955-hi", "completion": "प्रश्न में दूसरी छूट का प्रतिशत का उल्लेख नहीं है, इसलिए उत्तर की गणना नहीं की जा सकती।\n\\boxed{INSUFFICIENT}"}
+{"id": "disc_succ-002955-hinglish", "completion": "Question mein doosra discount percentage nahi diya gaya hai, isliye answer calculate nahi ho sakta.\n\\boxed{INSUFFICIENT}"}
+{"id": "ci-002956-en", "completion": "The question does not give the interest rate, so the answer cannot be calculated.\n\\boxed{INSUFFICIENT}"}
+{"id": "ci-002956-hi", "completion": "प्रश्न में ब्याज दर का उल्लेख नहीं है, इसलिए उत्तर की गणना नहीं की जा सकती।\n\\boxed{INSUFFICIENT}"}
+{"id": "ci-002956-hinglish", "completion": "Question mein interest rate nahi diya gaya hai, isliye answer calculate nahi ho sakta.\n\\boxed{INSUFFICIENT}"}
+{"id": "emi-002957-en", "completion": "The question does not give the interest rate, so the answer cannot be calculated.\n\\boxed{INSUFFICIENT}"}
+{"id": "emi-002957-hi", "completion": "प्रश्न में ब्याज दर का उल्लेख नहीं है, इसलिए उत्तर की गणना नहीं की जा सकती।\n\\boxed{INSUFFICIENT}"}
+{"id": "emi-002957-hinglish", "completion": "Question mein interest rate nahi diya gaya hai, isliye answer calculate nahi ho sakta.\n\\boxed{INSUFFICIENT}"}
+{"id": "gst_add-002958-en", "completion": "The question does not give the GST rate, so the answer cannot be calculated.\n\\boxed{INSUFFICIENT}"}
+{"id": "gst_add-002958-hi", "completion": "प्रश्न में GST की दर का उल्लेख नहीं है, इसलिए उत्तर की गणना नहीं की जा सकती।\n\\boxed{INSUFFICIENT}"}
+{"id": "gst_add-002958-hinglish", "completion": "Question mein GST rate nahi diya gaya hai, isliye answer calculate nahi ho sakta.\n\\boxed{INSUFFICIENT}"}
+{"id": "disc_single-002959-en", "completion": "The question does not give the discount percentage, so the answer cannot be calculated.\n\\boxed{INSUFFICIENT}"}
+{"id": "disc_single-002959-hi", "completion": "प्रश्न में छूट का प्रतिशत या छूट की राशि का उल्लेख नहीं है, इसलिए उत्तर की गणना नहीं की जा सकती।\n\\boxed{INSUFFICIENT}"}
+{"id": "disc_single-002959-hinglish", "completion": "Question mein discount percentage nahi diya gaya hai, isliye answer calculate nahi ho sakta.\n\\boxed{INSUFFICIENT}"}
+{"id": "si-002960-en", "completion": "The question does not give the interest rate, so the answer cannot be calculated.\n\\boxed{INSUFFICIENT}"}
+{"id": "si-002960-hi", "completion": "प्रश्न में ब्याज दर का उल्लेख नहीं है, इसलिए उत्तर की गणना नहीं की जा सकती।\n\\boxed{INSUFFICIENT}"}
+{"id": "si-002960-hinglish", "completion": "Question mein interest rate nahi diya gaya hai, isliye answer calculate nahi ho sakta.\n\\boxed{INSUFFICIENT}"}
+{"id": "gst_inc_base-002961-en", "completion": "The question does not give the GST rate, so the answer cannot be calculated.\n\\boxed{INSUFFICIENT}"}
+{"id": "gst_inc_base-002961-hi", "completion": "प्रश्न में GST की दर का उल्लेख नहीं है, इसलिए उत्तर की गणना नहीं की जा सकती।\n\\boxed{INSUFFICIENT}"}
+{"id": "gst_inc_base-002961-hinglish", "completion": "1. 1 + GST rate = 1 + 18/100 = 1.18\n2. GST se pehle price = 71962/1.18 = 61,336.25\ncalc: 71962/(1+18/100)\n\\boxed{61336.25}"}
+{"id": "disc_succ-002962-en", "completion": "The question does not give the second discount percentage, so the answer cannot be calculated.\n\\boxed{INSUFFICIENT}"}
+{"id": "disc_succ-002962-hi", "completion": "प्रश्न में दूसरी छूट का प्रतिशत का उल्लेख नहीं है, इसलिए उत्तर की गणना नहीं की जा सकती।\n\\boxed{INSUFFICIENT}"}
+{"id": "disc_succ-002962-hinglish", "completion": "Question mein doosra discount percentage nahi diya gaya hai, isliye answer calculate nahi ho sakta.\n\\boxed{INSUFFICIENT}"}
+{"id": "ci-002963-en", "completion": "The question does not give the interest rate, so the answer cannot be calculated.\n\\boxed{INSUFFICIENT}"}
+{"id": "ci-002963-hi", "completion": "प्रश्न में ब्याज दर का उल्लेख नहीं है, इसलिए उत्तर की गणना नहीं की जा सकती।\n\\boxed{INSUFFICIENT}"}
+{"id": "ci-002963-hinglish", "completion": "Question mein interest rate nahi diya gaya hai, isliye answer calculate nahi ho sakta.\n\\boxed{INSUFFICIENT}"}
+{"id": "emi-002964-en", "completion": "The question does not give the interest rate, so the answer cannot be calculated.\n\\boxed{INSUFFICIENT}"}
+{"id": "emi-002964-hi", "completion": "प्रश्न में ब्याज दर का उल्लेख नहीं है, इसलिए उत्तर की गणना नहीं की जा सकती।\n\\boxed{INSUFFICIENT}"}
+{"id": "emi-002964-hinglish", "completion": "Question mein interest rate nahi diya gaya hai, isliye answer calculate nahi ho sakta.\n\\boxed{INSUFFICIENT}"}
+{"id": "gst_add-002965-en", "completion": "The question does not give the GST rate, so the answer cannot be calculated.\n\\boxed{INSUFFICIENT}"}
+{"id": "gst_add-002965-hi", "completion": "प्रश्न में GST की दर का उल्लेख नहीं है, इसलिए उत्तर की गणना नहीं की जा सकती।\n\\boxed{INSUFFICIENT}"}
+{"id": "gst_add-002965-hinglish", "completion": "Question mein GST rate nahi diya gaya hai, isliye answer calculate nahi ho sakta.\n\\boxed{INSUFFICIENT}"}
+{"id": "disc_single-002966-en", "completion": "The question does not give the discount percentage, so the answer cannot be calculated.\n\\boxed{INSUFFICIENT}"}
+{"id": "disc_single-002966-hi", "completion": "प्रश्न में छूट का प्रतिशत का उल्लेख नहीं है, इसलिए उत्तर की गणना नहीं की जा सकती।\n\\boxed{INSUFFICIENT}"}
+{"id": "disc_single-002966-hinglish", "completion": "Question mein discount percentage nahi diya gaya hai, isliye answer calculate nahi ho sakta.\n\\boxed{INSUFFICIENT}"}
+{"id": "si-002967-en", "completion": "The question does not give the interest rate, so the answer cannot be calculated.\n\\boxed{INSUFFICIENT}"}
+{"id": "si-002967-hi", "completion": "प्रश्न में ब्याज दर का उल्लेख नहीं है, इसलिए उत्तर की गणना नहीं की जा सकती।\n\\boxed{INSUFFICIENT}"}
+{"id": "si-002967-hinglish", "completion": "Question mein interest rate nahi diya gaya hai, isliye answer calculate nahi ho sakta.\n\\boxed{INSUFFICIENT}"}
+{"id": "gst_inc_base-002968-en", "completion": "The question does not give the GST rate, so the answer cannot be calculated.\n\\boxed{INSUFFICIENT}"}
+{"id": "gst_inc_base-002968-hi", "completion": "प्रश्न में GST की दर का उल्लेख नहीं है, इसलिए उत्तर की गणना नहीं की जा सकती।\n\\boxed{INSUFFICIENT}"}
+{"id": "gst_inc_base-002968-hinglish", "completion": "Question mein GST rate nahi diya gaya hai, isliye answer calculate nahi ho sakta.\n\\boxed{INSUFFICIENT}"}
+{"id": "disc_succ-002969-en", "completion": "The question does not give the second discount percentage, so the answer cannot be calculated.\n\\boxed{INSUFFICIENT}"}
+{"id": "disc_succ-002969-hi", "completion": "प्रश्न में दूसरी छूट का प्रतिशत का उल्लेख नहीं है, इसलिए उत्तर की गणना नहीं की जा सकती।\n\\boxed{INSUFFICIENT}"}
+{"id": "disc_succ-002969-hinglish", "completion": "Question mein doosra discount percentage nahi diya gaya hai, isliye answer calculate nahi ho sakta.\n\\boxed{INSUFFICIENT}"}
+{"id": "ci-002970-en", "completion": "1. Number of compounding periods = 4 × 1 = 4\n2. Growth factor = (1 + 9/4/100)^4 = 1.0625\n3. Maturity amount = 958600 × 1.0625 = 10,12,800.50\n4. Compound interest = 1012800.5 - 958600 = 54,200.50\ncalc: 958600*(1+9/4/100)**(4*1)-958600\n\\boxed{54200.5}"}
+{"id": "ci-002970-hi", "completion": "प्रश्न में समय अवधि का उल्लेख नहीं है, इसलिए उत्तर की गणना नहीं की जा सकती।\n\\boxed{INSUFFICIENT}"}
+{"id": "ci-002970-hinglish", "completion": "1. Compounding periods = 4 × 9 = 36\n2. Growth factor = (1 + 9/4/36)^36 = 1.2333\n3. Maturity amount = 958600 × 1.2333 = 11,80,800\n4. Compound interest = 1180800 - 958600 = 2,22,200\ncalc: 958600*(1+9/4/36)**(4*9)-958600\n\\boxed{222200}"}
+{"id": "emi-002971-en", "completion": "The question does not give the loan tenure, so the answer cannot be calculated.\n\\boxed{INSUFFICIENT}"}
+{"id": "emi-002971-hi", "completion": "प्रश्न में समय अवधि का उल्लेख नहीं है, इसलिए उत्तर की गणना नहीं की जा सकती।\n\\boxed{INSUFFICIENT}"}
+{"id": "emi-002971-hinglish", "completion": "Question mein interest rate ka time period nahi diya gaya hai, isliye answer calculate nahi ho sakta.\n\\boxed{INSUFFICIENT}"}
+{"id": "gst_add-002972-en", "completion": "The question does not give the GST rate, so the answer cannot be calculated.\n\\boxed{INSUFFICIENT}"}
+{"id": "gst_add-002972-hi", "completion": "प्रश्न में GST की दर का उल्लेख नहीं है, इसलिए उत्तर की गणना नहीं की जा सकती।\n\\boxed{INSUFFICIENT}"}
+{"id": "gst_add-002972-hinglish", "completion": "Question mein GST rate nahi diya gaya hai, isliye answer calculate nahi ho sakta.\n\\boxed{INSUFFICIENT}"}
+{"id": "disc_single-002973-en", "completion": "The question does not give the discount percentage, so the answer cannot be calculated.\n\\boxed{INSUFFICIENT}"}
+{"id": "disc_single-002973-hi", "completion": "प्रश्न में छूट का प्रतिशत या छूट की राशि का उल्लेख नहीं है, इसलिए उत्तर की गणना नहीं की जा सकती।\n\\boxed{INSUFFICIENT}"}
+{"id": "disc_single-002973-hinglish", "completion": "Question mein sale percentage nahi diya gaya hai, isliye answer calculate nahi ho sakta.\n\\boxed{INSUFFICIENT}"}
+{"id": "si-002974-en", "completion": "The question does not give the interest rate, so the answer cannot be calculated.\n\\boxed{INSUFFICIENT}"}
+{"id": "si-002974-hi", "completion": "प्रश्न में ब्याज दर का उल्लेख नहीं है, इसलिए उत्तर की गणना नहीं की जा सकती।\n\\boxed{INSUFFICIENT}"}
+{"id": "si-002974-hinglish", "completion": "Question mein interest rate nahi diya gaya hai, isliye answer calculate nahi ho sakta.\n\\boxed{INSUFFICIENT}"}
+{"id": "gst_inc_base-002975-en", "completion": "The question does not give the GST rate, so the answer cannot be calculated.\n\\boxed{INSUFFICIENT}"}
+{"id": "gst_inc_base-002975-hi", "completion": "प्रश्न में GST की दर का उल्लेख नहीं है, इसलिए उत्तर की गणना नहीं की जा सकती।\n\\boxed{INSUFFICIENT}"}
+{"id": "gst_inc_base-002975-hinglish", "completion": "Question mein GST rate nahi diya gaya hai, isliye answer calculate nahi ho sakta.\n\\boxed{INSUFFICIENT}"}
+{"id": "disc_succ-002976-en", "completion": "The question does not give the second discount percentage, so the answer cannot be calculated.\n\\boxed{INSUFFICIENT}"}
+{"id": "disc_succ-002976-hi", "completion": "प्रश्न में दूसरी छूट का प्रतिशत का उल्लेख नहीं है, इसलिए उत्तर की गणना नहीं की जा सकती।\n\\boxed{INSUFFICIENT}"}
+{"id": "disc_succ-002976-hinglish", "completion": "Question mein doosra discount percentage nahi diya gaya hai, isliye answer calculate nahi ho sakta.\n\\boxed{INSUFFICIENT}"}
+{"id": "ci-002977-en", "completion": "The question does not give the interest rate, so the answer cannot be calculated.\n\\boxed{INSUFFICIENT}"}
+{"id": "ci-002977-hi", "completion": "प्रश्न में ब्याज दर का उल्लेख नहीं है, इसलिए उत्तर की गणना नहीं की जा सकती।\n\\boxed{INSUFFICIENT}"}
+{"id": "ci-002977-hinglish", "completion": "Question mein interest rate nahi diya gaya hai, isliye answer calculate nahi ho sakta.\n\\boxed{INSUFFICIENT}"}
+{"id": "emi-002978-en", "completion": "The question does not give the interest rate, so the answer cannot be calculated.\n\\boxed{INSUFFICIENT}"}
+{"id": "emi-002978-hi", "completion": "प्रश्न में ब्याज दर का उल्लेख नहीं है, इसलिए उत्तर की गणना नहीं की जा सकती।\n\\boxed{INSUFFICIENT}"}
+{"id": "emi-002978-hinglish", "completion": "Question mein interest rate nahi diya gaya hai, isliye answer calculate nahi ho sakta.\n\\boxed{INSUFFICIENT}"}
+{"id": "gst_add-002979-en", "completion": "The question does not give the GST rate, so the answer cannot be calculated.\n\\boxed{INSUFFICIENT}"}
+{"id": "gst_add-002979-hi", "completion": "प्रश्न में GST की दर का उल्लेख नहीं है, इसलिए उत्तर की गणना नहीं की जा सकती।\n\\boxed{INSUFFICIENT}"}
+{"id": "gst_add-002979-hinglish", "completion": "Question mein GST rate nahi diya gaya hai, isliye answer calculate nahi ho sakta.\n\\boxed{INSUFFICIENT}"}
+{"id": "disc_single-002980-en", "completion": "The question does not give the discount percentage, so the answer cannot be calculated.\n\\boxed{INSUFFICIENT}"}
+{"id": "disc_single-002980-hi", "completion": "प्रश्न में छूट का प्रतिशत या छूट की राशि का उल्लेख नहीं है, इसलिए उत्तर की गणना नहीं की जा सकती।\n\\boxed{INSUFFICIENT}"}
+{"id": "disc_single-002980-hinglish", "completion": "Question mein discount percentage nahi diya gaya hai, isliye answer calculate nahi ho sakta.\n\\boxed{INSUFFICIENT}"}
+{"id": "si-002981-en", "completion": "1. Interest per year = 456000 × 14/100 = 63,840\n2. Total interest = 63840 × 3 = 1,91,520\ncalc: 456000*14*3/100\n\\boxed{191520}"}
+{"id": "si-002981-hi", "completion": "प्रश्न में समय अवधि का उल्लेख नहीं है, इसलिए उत्तर की गणना नहीं की जा सकती।\n\\boxed{INSUFFICIENT}"}
+{"id": "si-002981-hinglish", "completion": "1. Saal ka interest = 456000 × 14/100 = 63,744\n2. Total interest = 63744 × 14 = 8,90,016\ncalc: 456000*14*14/100\n\\boxed{890016}"}
+{"id": "gst_inc_base-002982-en", "completion": "The question does not give the GST rate, so the answer cannot be calculated.\n\\boxed{INSUFFICIENT}"}
+{"id": "gst_inc_base-002982-hi", "completion": "प्रश्न में GST की दर का उल्लेख नहीं है, इसलिए उत्तर की गणना नहीं की जा सकती।\n\\boxed{INSUFFICIENT}"}
+{"id": "gst_inc_base-002982-hinglish", "completion": "1. 1 + GST rate = 1 + 18/100 = 1.18\n2. GST se pehle price = 138947/1.18 = 1,18,181.65\ncalc: 138947/(1+18/100)\n\\boxed{118181.65}"}
+{"id": "disc_succ-002983-en", "completion": "The question does not give the second discount percentage, so the answer cannot be calculated.\n\\boxed{INSUFFICIENT}"}
+{"id": "disc_succ-002983-hi", "completion": "प्रश्न में दूसरी छूट का प्रतिशत का उल्लेख नहीं है, इसलिए उत्तर की गणना नहीं की जा सकती।\n\\boxed{INSUFFICIENT}"}
+{"id": "disc_succ-002983-hinglish", "completion": "Question mein doosra discount percentage nahi diya gaya hai, isliye answer calculate nahi ho sakta.\n\\boxed{INSUFFICIENT}"}
+{"id": "ci-002984-en", "completion": "The question does not give the interest rate, so the answer cannot be calculated.\n\\boxed{INSUFFICIENT}"}
+{"id": "ci-002984-hi", "completion": "प्रश्न में ब्याज दर का उल्लेख नहीं है, इसलिए उत्तर की गणना नहीं की जा सकती।\n\\boxed{INSUFFICIENT}"}
+{"id": "ci-002984-hinglish", "completion": "Question mein interest rate nahi diya gaya hai, isliye answer calculate nahi ho sakta.\n\\boxed{INSUFFICIENT}"}

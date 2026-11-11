@@ -1,5 +1,29 @@
 # Run log (newest first) — spec 9.5
 
+## FINAL EVALUATION (test splits, run once) · 2026-11-11 20:03–~23:20 · kernel indicfin-15-final · account A
+- systems: E0 base (same system prompt, 0-shot), E1 SFT, E2b RFT, E2 GRPO run 2 C, E3 SFT-3, final GRPO-3 C
+- splits: test_infamily 450 (answerable only) · test_heldout 150 (2 unseen families) · test_abstain 102 · BhashaBench 500
+- scored with the AuditKIT harness (scripts/score_final.py → results/metrics/final.{json,md}); raw outputs in
+  results/raw_outputs/final/
+
+| System | in-family acc | en / hi / hinglish | model+calc | held-out acc | held-out model+calc | abstain recall | false-abstain (in-family) | BhashaBench |
+|---|---|---|---|---|---|---|---|---|
+| E0 base | 0.113 | 0.11 / 0.16 / 0.07 | 0.124 | 0.113 | 0.113 | 0.088 | 0.009 | 0.080 |
+| E1 SFT | 0.216 | 0.21 / 0.23 / 0.21 | 0.849 | 0.093 | 0.273 | 0.912 | 0.002 | 0.128 |
+| E2b RFT | 0.200 | 0.21 / 0.19 / 0.20 | 0.847 | 0.120 | 0.247 | 0.912 | 0.016 | – |
+| E2 GRPO run 2 | 0.227 | 0.22 / 0.23 / 0.23 | 0.849 | 0.107 | 0.287 | 0.951 | 0.009 | 0.118 |
+| E3 SFT-3 | 0.200 | 0.21 / 0.21 / 0.18 | 0.989 | 0.187 | 0.327 | 0.873 | 0.000 | 0.082 |
+| **final: GRPO-3** | 0.202 | 0.22 / 0.21 / 0.18 | 0.989 | 0.180 | 0.273 | 0.922 | 0.002 | 0.092 |
+
+- final vs base (AuditKIT paired bootstrap): in-family +8.9 pts (p<0.001) · model+calculator +86.4 (p<0.001) ·
+  held-out +6.7 (p=0.04), held-out model+calc +16.0 (p<0.001) · abstain recall +83.3 (p<0.001)
+- honest notes: test_infamily has no unanswerable items, so accuracy = arithmetic + formula; GRPO's model-only gain
+  over SFT seen on select does not show on test (E2 0.227 vs E1 0.216; final 0.202 vs SFT-3 0.200); reward training's
+  test-visible gains are abstention (SFT-3 .873 → GRPO-3 .922) and false-abstain; held-out families stay hard
+  (model+calc 27–33%: the composed discount→GST and loan-interest formulas are mostly not inferred)
+- demo presets (fresh items): final model wrong on 3/5 boxed answers, but its calc line gives the exact gold on all 3;
+  base invents an 18% GST rate on the missing-rate preset, final answers INSUFFICIENT
+
 ## MODEL FREEZE · 2026-11-11 ~17:30 · **final = GRPO-3 phase C** (tanmay891/tiny-aya-indicfin-grpo-run3)
 - chosen on select (n=450), decided by the user: model+calculator 0.973 (+11.8 vs GRPO2 C, p=0.001), EMI formula
   learned, lowest false-abstain; model-only accuracy level with GRPO2 C (−2.7, p=0.10, n.s.)

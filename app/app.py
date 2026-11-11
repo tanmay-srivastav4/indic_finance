@@ -15,12 +15,13 @@ from decimal import Decimal
 from pathlib import Path
 
 from indicfin.calc.sandbox import calc_ok, evaluate, extract_calc
+from indicfin.evaluation.generate import calc_executed
 from indicfin.prompts import messages
 from indicfin.verifier.normalize import INSUFFICIENT, ascii_digits, parse_answer
 from indicfin.verifier.verify import extract_boxes, verify
 
 BASE = os.environ.get("BASE", "CohereLabs/tiny-aya-global")
-ADAPTER = os.environ.get("ADAPTER", "tanmay891/tiny-aya-indicfin-grpo-run2")
+ADAPTER = os.environ.get("ADAPTER", "tanmay891/tiny-aya-indicfin-grpo-run3")  # final model (frozen 11 Nov)
 PRESETS = json.loads(Path(__file__).with_name("presets.json").read_text(encoding="utf-8"))
 DISCLAIMER = (
     "**Not financial advice.** Supported: GST added / removed, single and successive discounts, simple and compound "
@@ -88,18 +89,26 @@ def check(question: str, answer: str, record: dict | None = None) -> str:
                 answer, question_numbers(question), boxed, Decimal(1), Decimal("0.001")
             )
             lines.append(f"**calc:** `{expr}` → sandbox value **{val if val is None else f'{val:.2f}'}**")
-            lines.append(
-                "✅ calc check passed: the formula uses the question's numbers and reproduces the answer."
-                if ok
-                else "❌ calc check failed: the formula does not reproduce the answer, or does not use "
-                "at least two numbers from the question."
-            )
+            if ok:
+                lines.append("✅ calc check passed: the formula uses the question's numbers and reproduces the answer.")
+            elif val is not None and isinstance(boxed, Decimal):
+                lines.append(
+                    f"⚠️ The formula gives **{val:.2f}** but the model boxed **{boxes[0]}**: a mental-arithmetic slip. "
+                    f"Use the calculator value (**model + calculator** answer: {val:.2f})."
+                )
+            else:
+                lines.append(
+                    "❌ calc check failed: the formula does not evaluate or does not use the question's numbers."
+                )
     if record:
-        v = verify(record, answer)
         gold = record["target"]["value"]
+        v = verify(record, answer)
         lines.append(
-            f"**Gold (computed by our code):** `{gold}` → " + ("✅ correct" if v.correct else f"❌ {v.reason}")
+            f"**Gold (computed by our code):** `{gold}` → model answer " + ("✅ correct" if v.correct else "❌ wrong")
         )
+        if not v.correct and record["answerable"]:
+            vc = verify(record, calc_executed(answer))
+            lines.append("model + calculator answer " + ("✅ correct" if vc.correct else "❌ wrong"))
     return "\n\n".join(lines)
 
 
