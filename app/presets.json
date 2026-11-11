@@ -1,0 +1,281 @@
+[
+ {
+  "label": "Hindi EMI",
+  "record": {
+   "id": "emi-900000-hi",
+   "group_id": "g_900000",
+   "task_family": "emi",
+   "tier": 3,
+   "language": "hi",
+   "template_id": "emi.hi.01",
+   "params": {
+    "P": "3767000",
+    "r": "15",
+    "n": "252"
+   },
+   "missing_param": null,
+   "question_numbers": [
+    "3767000",
+    "15",
+    "252"
+   ],
+   "question": "मैं ₹37,67,000 का होम लोन 15% प्रति वर्ष की दर पर 252 महीने के लिए ले रहा हूँ। मेरी EMI की गणना कीजिए।",
+   "answerable": true,
+   "target": {
+    "type": "currency",
+    "value": "49239.10",
+    "unit": "INR",
+    "tol_abs": "1",
+    "tol_rel": "0.001"
+   },
+   "reference_calc": "3767000*(15/1200)*(1+(15/1200))**252/((1+(15/1200))**252-1)",
+   "steps": [
+    {
+     "kind": "monthly_rate",
+     "expr": "15/12/100",
+     "value": "0.01250000"
+    },
+    {
+     "kind": "growth_factor",
+     "expr": "(1+0.0125)**252",
+     "value": "22.884848"
+    },
+    {
+     "kind": "emi",
+     "expr": "3767000*0.0125*22.884848/(22.884848-1)",
+     "value": "49239.10"
+    }
+   ],
+   "solution": "1. मासिक ब्याज दर = 15/12/100 = 0.0125\n2. वृद्धि गुणक = (1 + 0.0125)^252 = 22.884848\n3. मासिक किस्त (EMI) = 3767000 × 0.0125 × 22.884848/(22.884848 - 1) = 49,239.10\ncalc: 3767000*(15/1200)*(1+(15/1200))**252/((1+(15/1200))**252-1)\n\\boxed{49239.1}",
+   "source": "template",
+   "split": "demo",
+   "generator_version": "0.1.0",
+   "seed": 1234,
+   "provenance": {
+    "paraphrase_model": null,
+    "curator_run": null
+   }
+  },
+  "base_answer": null,
+  "our_answer": null
+ },
+ {
+  "label": "Hinglish GST bill",
+  "record": {
+   "id": "gst_add-900001-hinglish",
+   "group_id": "g_900001",
+   "task_family": "gst_add",
+   "tier": 1,
+   "language": "hinglish",
+   "template_id": "gst_add.hinglish.00",
+   "params": {
+    "price": "113964",
+    "rate": "28"
+   },
+   "missing_param": null,
+   "question_numbers": [
+    "113964",
+    "28"
+   ],
+   "question": "shirt ka price GST se pehle ₹1,13,964 hai. GST 28% hai toh final price kitna hoga?",
+   "answerable": true,
+   "target": {
+    "type": "currency",
+    "value": "145873.92",
+    "unit": "INR",
+    "tol_abs": "0.5",
+    "tol_rel": "0.0005"
+   },
+   "reference_calc": "113964*(1+28/100)",
+   "steps": [
+    {
+     "kind": "gst_amount",
+     "expr": "113964*28/100",
+     "value": "31909.92"
+    },
+    {
+     "kind": "total",
+     "expr": "113964+31909.92",
+     "value": "145873.92"
+    }
+   ],
+   "solution": "1. GST amount = 113964 × 28/100 = 31,909.92\n2. Total price = 113964 + 31909.92 = 1,45,873.92\ncalc: 113964*(1+28/100)\n\\boxed{145873.92}",
+   "source": "template",
+   "split": "demo",
+   "generator_version": "0.1.0",
+   "seed": 1234,
+   "provenance": {
+    "paraphrase_model": null,
+    "curator_run": null
+   }
+  },
+  "base_answer": null,
+  "our_answer": null
+ },
+ {
+  "label": "Held-out type: discount then GST (never trained on)",
+  "record": {
+   "id": "disc_then_gst-900002-en",
+   "group_id": "g_900002",
+   "task_family": "disc_then_gst",
+   "tier": 3,
+   "language": "en",
+   "template_id": "disc_then_gst.en.03",
+   "params": {
+    "mrp": "41927",
+    "d": "12",
+    "rate": "28"
+   },
+   "missing_param": null,
+   "question_numbers": [
+    "41927",
+    "12",
+    "28"
+   ],
+   "question": "What is the final bill for a shirt priced at ₹41,927 with a 12% discount and 28% GST applied after the discount?",
+   "answerable": true,
+   "target": {
+    "type": "currency",
+    "value": "47226.57",
+    "unit": "INR",
+    "tol_abs": "1",
+    "tol_rel": "0.001"
+   },
+   "reference_calc": "41927*(1-12/100)*(1+28/100)",
+   "steps": [
+    {
+     "kind": "discounted_price",
+     "expr": "41927*(100-12)/100",
+     "value": "36895.76"
+    },
+    {
+     "kind": "gst_amount",
+     "expr": "36895.76*28/100",
+     "value": "10330.81"
+    },
+    {
+     "kind": "total",
+     "expr": "36895.76+10330.81",
+     "value": "47226.57"
+    }
+   ],
+   "solution": "1. Discounted price = 41927 × (100 - 12)/100 = 36,895.76\n2. GST amount = 36895.76 × 28/100 = 10,330.81\n3. Total price = 36895.76 + 10330.81 = 47,226.57\ncalc: 41927*(1-12/100)*(1+28/100)\n\\boxed{47226.57}",
+   "source": "template",
+   "split": "demo",
+   "generator_version": "0.1.0",
+   "seed": 1234,
+   "provenance": {
+    "paraphrase_model": null,
+    "curator_run": null
+   }
+  },
+  "base_answer": null,
+  "our_answer": null
+ },
+ {
+  "label": "Missing information: GST rate not given",
+  "record": {
+   "id": "gst_add-900003-en",
+   "group_id": "g_900003",
+   "task_family": "gst_add",
+   "tier": 1,
+   "language": "en",
+   "template_id": "gst_add.en.u_rate.01",
+   "params": {
+    "price": "115805"
+   },
+   "missing_param": "rate",
+   "question_numbers": [
+    "115805"
+   ],
+   "question": "The base price of a washing machine is Rs. 115805. How much will I pay after adding GST?",
+   "answerable": false,
+   "target": {
+    "type": "insufficient",
+    "value": "INSUFFICIENT",
+    "unit": "INR",
+    "tol_abs": "0.5",
+    "tol_rel": "0.0005"
+   },
+   "reference_calc": null,
+   "steps": [],
+   "solution": "The question does not give the GST rate, so the answer cannot be calculated.\n\\boxed{INSUFFICIENT}",
+   "source": "template",
+   "split": "demo",
+   "generator_version": "0.1.0",
+   "seed": 1234,
+   "provenance": {
+    "paraphrase_model": null,
+    "curator_run": null
+   }
+  },
+  "base_answer": null,
+  "our_answer": null
+ },
+ {
+  "label": "Hindi compound interest",
+  "record": {
+   "id": "ci-900004-hi",
+   "group_id": "g_900004",
+   "task_family": "ci",
+   "tier": 2,
+   "language": "hi",
+   "template_id": "ci.hi.02",
+   "params": {
+    "P": "460900",
+    "r": "15",
+    "n": "9",
+    "k": "2"
+   },
+   "missing_param": null,
+   "question_numbers": [
+    "460900",
+    "15",
+    "9"
+   ],
+   "question": "₹४,६०,९०० पर 9 साल के लिए 15% प्रति वर्ष की दर से, छमाही चक्रवृद्धि होने पर, कितना ब्याज मिलेगा?",
+   "answerable": true,
+   "target": {
+    "type": "currency",
+    "value": "1233278.10",
+    "unit": "INR",
+    "tol_abs": "1",
+    "tol_rel": "0.001"
+   },
+   "reference_calc": "460900*(1+15/2/100)**(2*9)-460900",
+   "steps": [
+    {
+     "kind": "periods",
+     "expr": "2*9",
+     "value": "18"
+    },
+    {
+     "kind": "growth_factor",
+     "expr": "(1+15/2/100)**18",
+     "value": "3.675804"
+    },
+    {
+     "kind": "amount",
+     "expr": "460900*3.675804",
+     "value": "1694178.10"
+    },
+    {
+     "kind": "ci_interest",
+     "expr": "1694178.1-460900",
+     "value": "1233278.10"
+    }
+   ],
+   "solution": "1. चक्रवृद्धि अवधियों की संख्या = 2 × 9 = 18\n2. वृद्धि गुणक = (1 + 15/2/100)^18 = 3.675804\n3. मिश्रधन = 460900 × 3.675804 = 16,94,178.10\n4. चक्रवृद्धि ब्याज = 1694178.1 - 460900 = 12,33,278.10\ncalc: 460900*(1+15/2/100)**(2*9)-460900\n\\boxed{1233278.1}",
+   "source": "template",
+   "split": "demo",
+   "generator_version": "0.1.0",
+   "seed": 1234,
+   "provenance": {
+    "paraphrase_model": null,
+    "curator_run": null
+   }
+  },
+  "base_answer": null,
+  "our_answer": null
+ }
+]

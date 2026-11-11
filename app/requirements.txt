@@ -1,0 +1,7 @@
+gradio>=5,<7
+transformers>=5.15
+peft
+accelerate
+torch
+bitsandbytes; platform_system == "Linux"
+git+https://github.com/tanmay-srivastav4/indic_finance.git
