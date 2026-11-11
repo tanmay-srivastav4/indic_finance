@@ -1,5 +1,15 @@
 # Run log (newest first) — spec 9.5
 
+## VERIFIER AUDIT (spec 7.1 gate) · 2026-11-11 · **PASSED**
+- fixture tests/fixtures/verifier_audit.jsonl: 399 labelled cases (24 answerable + 9 unanswerable dev records x
+  formats), en/hi/hinglish: plain, ₹ + Indian grouping, Rs. …/-, INR + Western grouping, LaTeX 	ext{₹}, rupees /
+  रुपये, Devanagari digits, lakh/लाख words, rounding within tolerance (pass); beyond tolerance, one digit off, x10,
+  lakh-vs-crore, missing box, two boxes, INSUFFICIENT on answerable, number on unanswerable, unparseable (fail)
+- result: **0 false positives, 0 false negatives in every language** (tests/test_verifier_audit.py)
+- real-output check (1,800 select generations from 4 models): 8 'unparseable' boxes are all malformed and wrong
+  ('26357s', '12571++.65'); 0 correct verdicts with >1 number in the box; near misses inspected are true
+  arithmetic errors (e.g. 1507.44 vs gold 1508.44, tol 0.75)
+
 ## E3 forgetting fix · launched 2026-11-11 10:30 · kernel indicfin-12-e3 v3 · account A — results pending
 - data: GSM8K train → our format, verifier-gated in CuratorKIT (preprocessing_fn) + minhash dedup + provenance:
   5574/7473 kept → 1000 for SFT, 4574 for GRPO prompts
