@@ -13,7 +13,7 @@
 # data `grpo4_{a,b,c}.jsonl`. `SMOKE = True`: 2 steps per phase, 16 dev rows. Adapter -> tanmay891/tiny-aya-indicfin-grpo-e4.
 
 # %% Settings
-SMOKE = True
+SMOKE = False
 
 # %% Setup
 import glob, json, logging, os, subprocess, sys, time
