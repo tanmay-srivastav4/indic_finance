@@ -28,7 +28,36 @@ SPEC = {
     "AMC 2023": ("math", 1024),
     "AIME 2024": ("math", 1024),
     "AIME 2025": ("math", 1024),
+    # finance (real documents / exams): numeric answers, relative tolerance 1%, percent <-> fraction accepted
+    "FinQA": ("fin", 512),
+    "ConvFinQA": ("fin", 512),
+    "BhashaBench-Finance (en)": ("mcq", 512),
+    "BhashaBench-Finance (hi)": ("mcq", 512),
 }
+FIN_SYSTEM = (
+    "Solve the problem step by step using the given context. End with the final answer as a single number in \\boxed{}."
+)
+
+
+def _table(t) -> str:
+    """FinQA tables come as a stringified list of rows; render as pipe-separated lines."""
+    import ast
+
+    try:
+        rows = ast.literal_eval(t) if isinstance(t, str) else t
+        return "\n".join(" | ".join(str(c) for c in r) for r in rows)
+    except (ValueError, SyntaxError):
+        return str(t)
+
+
+def _join(x) -> str:
+    import ast
+
+    try:
+        v = ast.literal_eval(x) if isinstance(x, str) else x
+        return " ".join(v) if isinstance(v, list) else str(v)
+    except (ValueError, SyntaxError):
+        return str(x)
 
 
 def _num(s) -> Decimal | None:
@@ -94,6 +123,27 @@ def load(name: str) -> list[dict]:
     elif name == "AIME 2025":
         for i, x in enumerate(load_dataset("yentinglin/aime_2025", split="train")):
             add(i, x["problem"], x["answer"])
+    elif name == "FinQA":
+        for i, x in enumerate(load_dataset("dreamerdeo/finqa", split="test")):
+            g = str(x["answer"]).replace("%", "").replace("$", "").replace(",", "").strip()
+            if _num(g) is not None:  # numeric answers only (drops yes/no)
+                ctx = f"{_join(x['pre_text'])}\n\nTable:\n{_table(x['table'])}\n\n{_join(x['post_text'])}"
+                add(i, f"Context:\n{ctx}\n\nQuestion: {x['question']}", g)
+    elif name == "ConvFinQA":
+        for i, x in enumerate(load_dataset("ChanceFocus/flare-convfinqa", split="test")):
+            g = str(x["answer"]).replace("%", "").replace(",", "").strip()
+            if _num(g) is not None:
+                add(i, x["query"], g)
+    elif name.startswith("BhashaBench-Finance"):
+        import glob
+        import json
+        from pathlib import Path
+
+        lang = "hi" if name.endswith("(hi)") else "en"
+        path = glob.glob("/kaggle/input/**/bbf_full.jsonl", recursive=True)[0]
+        for x in (json.loads(s) for s in Path(path).read_text(encoding="utf-8").split("\n") if s):
+            if x["language"] == lang:
+                rows.append({**x, "bench": name, "kind": "mcq"})
     return rows
 
 
@@ -108,6 +158,16 @@ def final_number(text: str) -> Decimal | None:
 
 
 def correct(row: dict, output: str) -> bool:
+    if row["kind"] == "mcq":
+        from indicfin.evaluation.external import mcq_correct
+
+        return mcq_correct(row, output)
+    if row["kind"] == "fin":  # FinQA-style: 1% relative tolerance; 14.1 (%) and 0.141 both accepted
+        pred, gold = final_number(output), _num(row["gold"])
+        if pred is None or gold is None:
+            return False
+        tol = max(Decimal("0.01"), abs(gold) * Decimal("0.01"))
+        return any(abs(pred * k - gold) <= tol for k in (Decimal(1), Decimal(100), Decimal("0.01")))
     if row["kind"] == "number":
         pred, gold = final_number(output), _num(row["gold"])
         if pred is None or gold is None:
