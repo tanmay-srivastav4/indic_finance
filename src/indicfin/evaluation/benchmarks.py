@@ -34,6 +34,8 @@ SPEC = {
     "BhashaBench-Finance (en)": ("mcq", 512),
     "BhashaBench-Finance (hi)": ("mcq", 512),
 }
+# FinQA ships a loading script that newer `datasets` refuses; read the Hub's auto-converted Parquet copy.
+_PARQUET = "hf://datasets/{}@refs%2Fconvert%2Fparquet/default/{}/0000.parquet"
 FIN_SYSTEM = (
     "Solve the problem step by step using the given context. End with the final answer as a single number in \\boxed{}."
 )
@@ -55,8 +57,8 @@ def _join(x) -> str:
 
     try:
         v = ast.literal_eval(x) if isinstance(x, str) else x
-        return " ".join(v) if isinstance(v, list) else str(v)
-    except (ValueError, SyntaxError):
+        return str(v) if isinstance(v, str) else " ".join(str(s) for s in v)  # list or array of sentences
+    except (ValueError, SyntaxError, TypeError):
         return str(x)
 
 
@@ -124,13 +126,17 @@ def load(name: str) -> list[dict]:
         for i, x in enumerate(load_dataset("yentinglin/aime_2025", split="train")):
             add(i, x["problem"], x["answer"])
     elif name == "FinQA":
-        for i, x in enumerate(load_dataset("dreamerdeo/finqa", split="test")):
+        for i, x in enumerate(
+            load_dataset("parquet", data_files=_PARQUET.format("dreamerdeo/finqa", "test"), split="train")
+        ):
             g = str(x["answer"]).replace("%", "").replace("$", "").replace(",", "").strip()
             if _num(g) is not None:  # numeric answers only (drops yes/no)
                 ctx = f"{_join(x['pre_text'])}\n\nTable:\n{_table(x['table'])}\n\n{_join(x['post_text'])}"
                 add(i, f"Context:\n{ctx}\n\nQuestion: {x['question']}", g)
     elif name == "ConvFinQA":
-        for i, x in enumerate(load_dataset("ChanceFocus/flare-convfinqa", split="test")):
+        for i, x in enumerate(
+            load_dataset("parquet", data_files=_PARQUET.format("ChanceFocus/flare-convfinqa", "test"), split="train")
+        ):
             g = str(x["answer"]).replace("%", "").replace(",", "").strip()
             if _num(g) is not None:
                 add(i, x["query"], g)
