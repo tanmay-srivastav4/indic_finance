@@ -1,0 +1,16 @@
+{
+  "id": "tanmay891/indicfin-23-e4-eval",
+  "title": "indicfin-23-e4-eval",
+  "code_file": "e4_eval.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": "true",
+  "enable_gpu": "true",
+  "enable_tpu": "false",
+  "enable_internet": "true",
+  "machine_shape": "",
+  "dataset_sources": ["tanmay891/indicfin-secrets", "tanmay891/indicfin-code"],
+  "competition_sources": [],
+  "kernel_sources": ["tanmay891/indicfin-22-e4", "tanmay891/indicfin-12-e3"],
+  "model_sources": []
+}

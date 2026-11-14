@@ -33,6 +33,9 @@ SPEC = {
     "ConvFinQA": ("fin", 512),
     "BhashaBench-Finance (en)": ("mcq", 512),
     "BhashaBench-Finance (hi)": ("mcq", 512),
+    # Indian-language maths (Sarvam's GSM8K-Indic): Hindi, and romanised Hindi (~ Hinglish)
+    "GSM8K-Indic (hi)": ("number", 512),
+    "GSM8K-Indic (hi_roman)": ("number", 512),
 }
 # FinQA ships a loading script that newer `datasets` refuses; read the Hub's auto-converted Parquet copy.
 _PARQUET = "hf://datasets/{}@refs%2Fconvert%2Fparquet/default/{}/0000.parquet"
@@ -140,6 +143,10 @@ def load(name: str) -> list[dict]:
             g = str(x["answer"]).replace("%", "").replace(",", "").strip()
             if _num(g) is not None:
                 add(i, x["query"], g)
+    elif name.startswith("GSM8K-Indic"):
+        cfg = name[name.index("(") + 1 : -1]
+        for i, x in enumerate(load_dataset("sarvamai/gsm8k-indic", cfg, split="test")):
+            add(i, x["question"], x["answer"].split("####")[-1].replace(",", ""), f"{cfg}-")
     elif name.startswith("BhashaBench-Finance"):
         import glob
         import json

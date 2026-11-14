@@ -18,8 +18,11 @@ BASE = "CohereLabs/tiny-aya-global"
 
 
 def rows_for(name: str, indicfin_dev: str | None) -> tuple[list[dict], str, int]:
-    if name == "IndicFin dev":
-        rows = [json.loads(x) for x in Path(indicfin_dev).read_text(encoding="utf-8").split("\n") if x]
+    if name in ("IndicFin dev", "IndicFin select"):  # our splits: project system prompt, scored with our verifier
+        import glob
+
+        path = indicfin_dev if name == "IndicFin dev" else glob.glob("/kaggle/input/**/select.jsonl", recursive=True)[0]
+        rows = [json.loads(x) for x in Path(path).read_text(encoding="utf-8").split("\n") if x]
         return rows, SYSTEM_PROMPT, 400
     system = FIN_SYSTEM if SPEC[name][0] == "fin" else GENERAL_SYSTEM
     return load(name), system, SPEC[name][1]
