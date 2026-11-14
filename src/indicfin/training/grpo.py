@@ -50,7 +50,7 @@ def run(
     cfg: dict,
     phase_rows: dict[str, list[dict]],
     dev_rows: list[dict],
-    adapter: str,
+    adapter: str | None,
     out_dir: str,
     max_steps: int | None = None,
     eval_max_new_tokens: int = 400,
@@ -62,7 +62,12 @@ def run(
 
     t = cfg["train"]
     max_len = max(p["max_completion_length"] for p in cfg["phases"].values())
-    model, tok = _load_adapter(adapter, int(max_len / 0.4))
+    if adapter:  # continue an adapter (SFT -> GRPO)
+        model, tok = _load_adapter(adapter, int(max_len / 0.4))
+    else:  # E4: GRPO from the base model; phase A builds a fresh LoRA, later phases continue it
+        from transformers import AutoTokenizer
+
+        model, tok = None, AutoTokenizer.from_pretrained(cfg["model"])
     report = {}
     for phase, rows in phase_rows.items():
         pc = cfg["phases"][phase]
@@ -70,7 +75,8 @@ def run(
         phase_dir = Path(out_dir) / f"grpo_{phase}"
         phase_dir.mkdir(parents=True, exist_ok=True)
         data = write_prompts(rows, tok, phase_dir / "prompts.jsonl")
-        _trainable(model)
+        if model is not None:
+            _trainable(model)
         trainer = aligntune.create_rl_trainer(
             model_name=cfg["model"],
             dataset_name=data,
@@ -106,15 +112,18 @@ def run(
             rewards=aligntune_reward_specs(pc["rewards"]),
         )
 
-        def setup_model(trainer=trainer):
-            trainer.model, trainer.tokenizer = model, tok
+        if model is not None:
 
-        trainer.setup_model = setup_model
+            def setup_model(trainer=trainer, m=model, t=tok):
+                trainer.model, trainer.tokenizer = m, t
+
+            trainer.setup_model = setup_model
         torch.cuda.reset_peak_memory_stats()
         t0 = time.time()
         res = trainer.train()
         train_s = time.time() - t0
         hist = trainer.trainer.state.log_history
+        model, tok = trainer.model, trainer.tokenizer
         if "ref" in model.peft_config:
             model.delete_adapter("ref")
         model.save_pretrained(str(phase_dir / "final"))

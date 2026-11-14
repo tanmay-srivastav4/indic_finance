@@ -35,12 +35,21 @@ def levels(rec: dict) -> dict[str, int]:
     return out
 
 
+def _messages(rec: dict) -> list[dict]:
+    """Finance items get the project system prompt; "general" items (E4 replay) the neutral benchmark prompt."""
+    if rec.get("profile") == "general":
+        from indicfin.evaluation.benchmarks import GENERAL_SYSTEM
+
+        return [{"role": "system", "content": GENERAL_SYSTEM}, {"role": "user", "content": rec["question"]}]
+    return messages(rec["question"])
+
+
 def guided_row(rec: dict, k: int, phase: str = "") -> dict:
     lines = rec["solution"].split("\n")
     return {
         "id": rec["id"],
         "phase": phase,
-        "messages": messages(rec["question"]),
+        "messages": _messages(rec),
         "prefix": "".join(line + "\n" for line in lines[:k]),
         **columns(rec, n_given=k),
     }

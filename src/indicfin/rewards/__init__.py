@@ -32,6 +32,7 @@ def columns(record: Mapping, n_given: int = 0) -> dict:
         "expected_values": [s["value"] for s in steps[n_given:-1]],  # intermediates still to produce
         "n_expected_steps": max(len(steps) - n_given, 0),
         "guidance": n_given,
+        "profile": record.get("profile", "finance"),  # "general": correctness/format/language only (E4)
     }
 
 
@@ -41,6 +42,10 @@ def _record(kw: dict, i: int) -> dict:
         "target": {"value": kw["gold_answer"][i], "tol_abs": kw["tol_abs"][i], "tol_rel": kw["tol_rel"][i]},
         "question_numbers": kw["question_numbers"][i],
     }
+
+
+def _general(kw: dict, i: int) -> bool:
+    return kw.get("profile", ["finance"] * (i + 1))[i] == "general"
 
 
 def _verified(completions, kw):
@@ -56,7 +61,7 @@ def format_reward(prompts, completions, **kw) -> list[float]:
 
 
 def calc_reward(prompts, completions, **kw) -> list[float]:
-    return [float(v.calc_ok is True) for v in _verified(completions, kw)]
+    return [0.0 if _general(kw, i) else float(v.calc_ok is True) for i, v in enumerate(_verified(completions, kw))]
 
 
 def calc_correct_reward(prompts, completions, **kw) -> list[float]:
@@ -65,7 +70,7 @@ def calc_correct_reward(prompts, completions, **kw) -> list[float]:
     out = []
     for i, c in enumerate(completions):
         r = _record(kw, i)
-        if not r["answerable"]:
+        if not r["answerable"] or _general(kw, i):
             out.append(0.0)
             continue
         t = r["target"]
@@ -103,7 +108,7 @@ def process_reward(prompts, completions, **kw) -> list[float]:
     for i, c in enumerate(completions):
         text = completion_text(c)
         expected = [Decimal(str(v)) for v in kw["expected_values"][i]]
-        if not kw["answerable"][i] or not expected or len(extract_boxes(text)) != 1:
+        if not kw["answerable"][i] or _general(kw, i) or not expected or len(extract_boxes(text)) != 1:
             out.append(0.0)
             continue
         if text.count("=") > 2 * int(kw["n_expected_steps"][i]) + 2:  # anti-dump: listing numbers earns nothing
