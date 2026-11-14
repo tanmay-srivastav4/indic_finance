@@ -31,11 +31,14 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 BASE = "CohereLabs/tiny-aya-global"
 
 
-def adapter(kernel, sub):
-    return os.path.dirname(glob.glob(f"/kaggle/input/**/{kernel}/**/{sub}/final/adapter_config.json", recursive=True)[0])
+def adapter(kernel, sub, hf_repo):
+    """Kernel output if attached (a saved run), else the adapter the run pushed to HF (an interactive run)."""
+    hits = glob.glob(f"/kaggle/input/**/{kernel}/**/{sub}/final/adapter_config.json", recursive=True)
+    return os.path.dirname(hits[0]) if hits else hf_repo
 
 
-for name, path in (("e4", adapter("indicfin-22-e4", "grpo_c")), ("run3", adapter("indicfin-12-e3", "grpo_c"))):
+for name, path in (("e4", adapter("indicfin-22-e4", "grpo_c", "tanmay891/tiny-aya-indicfin-grpo-e4")),
+                   ("run3", adapter("indicfin-12-e3", "grpo_c", "tanmay891/tiny-aya-indicfin-grpo-run3"))):
     m = AutoModelForCausalLM.from_pretrained(BASE, torch_dtype=torch.float16, low_cpu_mem_usage=True)
     PeftModel.from_pretrained(m, path).merge_and_unload().save_pretrained(f"/kaggle/working/merged_{name}")
     AutoTokenizer.from_pretrained(BASE).save_pretrained(f"/kaggle/working/merged_{name}")
