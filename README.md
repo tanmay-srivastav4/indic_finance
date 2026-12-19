@@ -46,7 +46,6 @@ The model learned what to calculate, but not reliable arithmetic: on the main te
 3. **Reinforce:** GRPO rewards correct answers, valid formulas and correct steps. Problems the model can't solve start with part of the solution filled in, and that help is removed in stages.
 4. **Verify:** one program checks the answers in both training and evaluation, so no other language model acts as a judge. It made no errors on 399 hand-designed test cases across the three languages.
 
-The staged approach builds on [IRIS](https://arxiv.org/abs/2604.24114) (Gupta et al., 2026). All training ran on free Kaggle T4 GPUs.
 
 ## Quick start
 
@@ -95,8 +94,3 @@ docs/            Full write-up of the method and results
 tests/           Test suite
 ```
 
-## Acknowledgements
-
-Built for the Lexsi AI Safety & Alignment Hackathon (Lexsi Labs, Cohere Labs and Hugging Face), using CuratorKIT for data curation, AlignTune for training and AuditKIT for evaluation.
-
-The published adapters are licensed CC-BY-NC-4.0, following the base model. AlignTune's Unsloth backend includes AGPL components.
