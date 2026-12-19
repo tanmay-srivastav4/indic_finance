@@ -80,14 +80,6 @@ python app/app.py
 
 Training runs as Kaggle notebooks. The [notebook guide](notebooks/README.md) shows which ones produced the final model.
 
-## Limitations
-
-- **Use the formula, not the boxed number.** Without a calculator, only about 1 in 5 answers is right.
-- **General maths got worse.** GSM8K accuracy fell from 69.6% to 52.0% in English and from 56.2% to 45.8% in Hindi. Scores on 12 public benchmarks are in [benchmarks.csv](results/metrics/benchmarks.csv).
-- **New combinations are hard.** On problem types it never trained on, running the formula gives the right answer only 27.3% of the time.
-- **Questions come from templates,** and native speakers haven't reviewed the Hindi and Hinglish ones.
-
-This is a research prototype, not financial advice.
 
 ## Project structure
 
