@@ -2,7 +2,7 @@
 
 ![Python](https://img.shields.io/badge/Python-3670A0?style=plastic&logo=python&logoColor=ffdd54) ![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?style=plastic&logo=pytorch&logoColor=white) ![Transformers](https://img.shields.io/badge/Transformers-B45309?style=plastic&logo=huggingface&logoColor=white)
 
-A 3.35B language model trained to solve everyday Indian finance problems (GST, discounts, interest and loan EMIs) step by step in English, Hindi and Hinglish.
+ A 3.35B language model post-trained with SFT and GRPO to solve everyday Indian finance problems (GST, discounts, interest and loan EMIs) step by step in English, Hindi and Hinglish.
 
 Its answers end with a formula that can be checked by running it. If a question leaves out a number it needs, the model is trained to say so instead of guessing.
 
