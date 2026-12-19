@@ -1,4 +1,4 @@
-# RFT (spec 8.6): verifier-filtered self-samples of the SFT model -> SFT 1 epoch from the SFT adapter.
+# RFT: verifier-filtered self-samples of the SFT model -> SFT 1 epoch from the SFT adapter.
 # Same structure as sft.yaml so indicfin.training.sft.run trains it (stages=(0,) = one stage on all rows).
 model: CohereLabs/tiny-aya-global
 seed: 42

@@ -1,4 +1,4 @@
-"""VeRC-GRPO guided prompts and phases (spec 8.5).
+"""VeRC-GRPO guided prompts and phases.
 
 A problem with n code-generated steps yields G2 (first ceil(n/2) steps given; n>=3, else G1), G1 (first step
 given; n>=2) and G0 (nothing given). Unanswerable problems are G0 only. The prefix goes in the ASSISTANT turn
@@ -30,7 +30,7 @@ def levels(rec: dict) -> dict[str, int]:
     if not rec["answerable"] or n < 2:
         return {"G0": 0}
     out = {"G2": math.ceil(n / 2) if n >= 3 else 1, "G1": 1, "G0": 0}
-    if rec.get("pass_count") == 0:  # difficulty filter: unsolved unguided -> guided levels only (spec 8.4)
+    if rec.get("pass_count") == 0:  # difficulty filter: unsolved unguided -> guided levels only
         del out["G0"]
     return out
 

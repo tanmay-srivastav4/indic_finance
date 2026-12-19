@@ -7,7 +7,7 @@
 # ---
 
 # %% [markdown]
-# # indicfin 07: E0 baselines on dev (spec 8.7)
+# # indicfin 07: E0 baselines on dev
 # Base Tiny Aya Global (4-bit, same as our adapters), **same system prompt + chat template** as every system.
 # 0-shot and 3-shot (shots from the sft split, same language as the question: one T1, one T2, one unanswerable).
 # Dev only; test splits run once after the model freeze.

@@ -1,4 +1,4 @@
-"""External evaluation sets (spec 6.6): real, human-written questions we did not generate.
+"""External evaluation sets: real, human-written questions we did not generate.
 
 BhashaBench-Finance (bharatgenai, CC-BY-4.0, gated): Indian finance-exam MCQs in English and Hindi. We keep the
 quantitative MCQs whose four options are distinct numbers (2007 en, 1003 hi; 250 sampled per language; a `money`

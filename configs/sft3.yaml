@@ -1,5 +1,5 @@
 # E3 SFT-3: one stage (stage 0) on ALL finance tiers incl. EMI + 1000 GSM8K replay rows (25%), from base.
-# Curriculum SFT (spec 8.3): SFT-1 = T1+T2 (incl. unanswerable), SFT-2 = T3 x2 + 30% replay of T1/T2,
+# Curriculum SFT: SFT-1 = T1+T2 (incl. unanswerable), SFT-2 = T3 x2 + 30% replay of T1/T2,
 # SFT-2 continues the SFT-1 LoRA weights. AlignTune create_sft_trainer(backend="unsloth").
 model: CohereLabs/tiny-aya-global
 seed: 42
@@ -17,4 +17,4 @@ train:
 eval:
   max_new_tokens: 400
   batch_size: 16
-hf_repo: tanmay891/tiny-aya-indicfin-sft3   # LoRA adapter only (CC-BY-NC), public per spec 12
+hf_repo: tanmay891/tiny-aya-indicfin-sft3   # LoRA adapter only (CC-BY-NC)

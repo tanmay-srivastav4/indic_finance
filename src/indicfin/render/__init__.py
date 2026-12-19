@@ -1,4 +1,4 @@
-"""Render questions and code-written step solutions per language (spec 5.3, 5.4, 6.3)."""
+"""Render questions and code-written step solutions per language."""
 
 import random
 from decimal import Decimal

@@ -24,6 +24,8 @@ def test_convert_produces_verified_solution():
 
 def test_convert_rejects_what_the_gate_cannot_check():
     assert convert({"question": "q", "answer": "no annotations\n#### 5"}, 0) is None
-    half = {"question": "She sold 48 clips, then half as many. Total?",
-            "answer": "48/2 = <<48/2=24>>24\n48+24 = <<48+24=72>>72\n#### 72"}
+    half = {
+        "question": "She sold 48 clips, then half as many. Total?",
+        "answer": "48/2 = <<48/2=24>>24\n48+24 = <<48+24=72>>72\n#### 72",
+    }
     assert convert(half, 0) is None  # '2' is not in the question: calc anti-gaming rule rejects it

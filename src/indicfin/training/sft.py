@@ -1,10 +1,10 @@
-"""Curriculum SFT on code-written solutions (spec 8.3), via AlignTune's Unsloth backend.
+"""Curriculum SFT on code-written solutions, via AlignTune's Unsloth backend.
 
     stage 1: T1+T2 rows (incl. unanswerable), 1 epoch
     stage 2: T3 rows x t3_weight + `replay` fraction of T1/T2 rows, 1 epoch, continuing stage-1 LoRA weights
 
 Loss is completion-only (Unsloth train_on_responses_only around AlignTune's inner trainer; verified in the
-01_sft_smoke run: only the assistant turn is trained). After each stage the dev split is scored with the verifier.
+indicfin-01-sft-smoke Kaggle run: only the assistant turn is trained). After each stage the dev split is scored with the verifier.
 
 Kaggle: run(cfg, sft_rows, dev_rows, out_dir, max_steps=None, resume_from=None). Pure helpers are tested locally.
 """

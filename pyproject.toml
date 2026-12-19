@@ -7,10 +7,11 @@ name = "indicfin"
 version = "0.1.0"
 description = "IndicFinance Reasoner: verifiable Indian personal-finance reasoning for Tiny Aya"
 requires-python = ">=3.11"
-dependencies = []
+dependencies = ["pydantic>=2", "pyyaml"]
 
 [project.optional-dependencies]
-dev = ["pytest", "hypothesis", "ruff"]
+dev = ["pytest", "hypothesis", "ruff", "math-verify"]
+eval = ["auditkit"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
@@ -20,6 +21,7 @@ testpaths = ["tests"]
 pythonpath = ["src"]
 
 [tool.ruff]
+extend-exclude = ["notebooks"]  # notebooks install packages before importing them
 line-length = 120
 target-version = "py311"
 

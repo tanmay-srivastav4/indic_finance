@@ -2,7 +2,7 @@
 
     python -m indicfin.evaluation.batch --jobs jobs.json
 jobs.json: [{"model": "<adapter dir> | base", "rows": "<jsonl with question>", "out": "<jsonl>", "max_new_tokens": 400}]
-Each output line: {"id", "completion"}. Greedy, same system prompt + chat template for every model (spec 10).
+Each output line: {"id", "completion"}. Greedy, same system prompt + chat template for every model.
 """
 
 import argparse

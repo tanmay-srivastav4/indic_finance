@@ -9,7 +9,7 @@
 # %% [markdown]
 # # indicfin 05: VeRC-GRPO phases A -> B -> C (E2)
 # Starts from the best SFT adapter (stage 1, kernel `indicfin-03-sft` output). Phase prompt sets
-# `grpo_{a,b,c}.jsonl` were built locally from the difficulty-filtered rl_pool (spec 8.4-8.5).
+# `grpo_{a,b,c}.jsonl` were built locally from the difficulty-filtered rl_pool.
 # Logic lives in `indicfin.training.grpo`. `SMOKE = True`: 2 steps per phase, 16 dev rows.
 
 # %% Settings

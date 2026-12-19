@@ -7,7 +7,7 @@
 # ---
 
 # %% [markdown]
-# # indicfin 06: RFT (E2b, spec 8.6)
+# # indicfin 06: RFT (E2b)
 # Sample the SFT stage-1 adapter (8x unguided pool, 4x G1 prompts for 0/8 problems) on **both T4s** (one process each),
 # keep verifier-passing samples, dedupe, then SFT 1 epoch from the SFT adapter (lr 5e-5) and score dev.
 # Needs kernel outputs: `indicfin-03-sft` (adapter) and `indicfin-04-difficulty` (pass_counts.json).

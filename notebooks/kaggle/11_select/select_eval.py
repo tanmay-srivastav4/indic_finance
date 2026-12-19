@@ -43,7 +43,7 @@ for name, repo, cfg in (("gsm8k_en", "openai/gsm8k", "main"), ("gsm8k_hi", "nvid
     ds = load_dataset(repo, cfg, split="test") if cfg else load_dataset(repo, split="test")
     idx = sorted(random.Random(42).sample(range(len(ds)), 250))
     GSM[name] = [{"id": f"{name}-{i}", "question": ds[i]["question"],
-                  "gold": ds[i]["answer"].split("###")[-1].lstrip("#").strip().replace(",", "")}  # 1 GSM8K-Hi item uses ### for i in idx]
+                  "gold": ds[i]["answer"].split("###")[-1].lstrip("#").strip().replace(",", "")} for i in idx]  # 1 GSM8K-Hi item uses ###
 for name, rows in {"select": select_rows, **GSM}.items():
     with open(f"{W}/{name}.jsonl", "w", encoding="utf-8") as fh:
         fh.writelines(json.dumps(r, ensure_ascii=False) + "\n" for r in rows)

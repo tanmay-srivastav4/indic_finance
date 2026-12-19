@@ -9,7 +9,7 @@
 # %% [markdown]
 # # indicfin 21: finance benchmarks, base vs FINAL model (GRPO-3 phase C), vLLM, base on GPU0, ours on GPU1
 # FinQA (test), ConvFinQA (FLARE test), BhashaBench-Finance quantitative MCQs (2,007 en + 1,003 hi).
-# Same setup as the teammate's table: greedy, one shared prompt ("Solve the problem step by step. End with the final
+# Setup: greedy, one shared prompt ("Solve the problem step by step. End with the final
 # answer in \boxed{}."), full test sets; IndicFin dev uses the project system prompt. Adapter merged into an fp16
 # copy in /kaggle/working for inference only (never published). Scoring is done offline (Math-Verify / our verifier).
 

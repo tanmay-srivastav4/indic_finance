@@ -11,7 +11,7 @@
 # Changes vs run 1: 8 generations/prompt, phase C 120 steps, `calc_correct_reward` (0.2), EMI/CI/disc_succ
 # boosted in the phase sets. Config `configs/grpo2.yaml`, data `grpo2_{a,b,c}.jsonl`.
 # Starts from the best SFT adapter (stage 1, kernel `indicfin-03-sft` output). Phase prompt sets
-# `grpo_{a,b,c}.jsonl` were built locally from the difficulty-filtered rl_pool (spec 8.4-8.5).
+# `grpo_{a,b,c}.jsonl` were built locally from the difficulty-filtered rl_pool.
 # Logic lives in `indicfin.training.grpo`. `SMOKE = True`: 2 steps per phase, 16 dev rows.
 
 # %% Settings

@@ -1,4 +1,4 @@
-"""IndicFinance Reasoner demo (spec 11). Gradio Space.
+"""IndicFinance Reasoner demo. Gradio Space.
 
 Only our model runs live; base Tiny Aya answers for the presets are precomputed (presets.json) and shown side by side.
 Every answer's `calc:` line is re-executed in our AST sandbox and checked with the same verifier used for training

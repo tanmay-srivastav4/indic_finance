@@ -8,7 +8,7 @@
 
 # %% [markdown]
 # # indicfin 20: public maths benchmark suite for the FINAL model (GRPO-3 phase C), vLLM on 2x T4
-# Same setup as the teammate's table: greedy, one shared prompt ("Solve the problem step by step. End with the final
+# Setup: greedy, one shared prompt ("Solve the problem step by step. End with the final
 # answer in \boxed{}."), full test sets; IndicFin dev uses the project system prompt. Adapter merged into an fp16
 # copy in /kaggle/working for inference only (never published). Scoring is done offline (Math-Verify / our verifier).
 

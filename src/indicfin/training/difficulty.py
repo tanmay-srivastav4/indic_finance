@@ -1,4 +1,4 @@
-"""Difficulty filter (spec 8.4): sample the SFT model 8x per rl_pool problem, unguided, temp 0.9.
+"""Difficulty filter: sample the SFT model 8x per rl_pool problem, unguided, temp 0.9.
 
     8/8 solved -> dropped (nothing to learn)
     1-7/8      -> eligible everywhere (unguided phase C and guided phases A/B)

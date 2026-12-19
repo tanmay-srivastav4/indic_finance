@@ -33,6 +33,11 @@ seen in training: discount-then-GST, total loan interest), `test_abstain` 102 (o
 Paired bootstrap vs base (AuditKIT): in-family +8.9 pts (p<0.001), model+calculator +86.4 (p<0.001), held-out
 +6.7 (p=0.04), abstain recall +83.3 (p<0.001).
 
+The base model wrote a runnable `calc:` line in only 10 of 450 in-family answers; otherwise its boxed answer is
+scored, so its 12.4% does not measure how well it knows the formulas.
+In-family questions use the same templates as the training data with new numbers. With the calculator, the two held-out
+problem types score 27.3%.
+
 **Reading the numbers.** The model almost always writes the right formula (98.9%) but often slips in the mental
 arithmetic of the boxed number (20.2%). Use the `calc:` line: run it through a calculator (our sandbox:
 `indicfin.calc.sandbox.evaluate`) and you get the program-aided answer. The demo does this live.
@@ -53,14 +58,17 @@ from peft import PeftModel
 SYSTEM_PROMPT = "You are a careful financial calculator for Indian users. ..."  # the full text quoted above
 base = "CohereLabs/tiny-aya-global"  # gated: accept its licence first
 tok = AutoTokenizer.from_pretrained(base)
-model = PeftModel.from_pretrained(AutoModelForCausalLM.from_pretrained(base, device_map="auto"),
-                                  "tanmay891/tiny-aya-indicfin-grpo-run3")
-msgs = [{"role": "system", "content": SYSTEM_PROMPT},
-        {"role": "user", "content": "₹2,00,000 का लोन 12% सालाना ब्याज पर 24 महीने के लिए है। EMI कितनी होगी?"}]
+model = PeftModel.from_pretrained(
+    AutoModelForCausalLM.from_pretrained(base, device_map="auto"), "tanmay891/tiny-aya-indicfin-grpo-run3"
+)
+msgs = [
+    {"role": "system", "content": SYSTEM_PROMPT},
+    {"role": "user", "content": "₹2,00,000 का लोन 12% सालाना ब्याज पर 24 महीने के लिए है। EMI कितनी होगी?"},
+]
 ids = tok.apply_chat_template(msgs, add_generation_prompt=True, return_tensors="pt").to(model.device)
 stop = [tok.convert_tokens_to_ids(t) for t in ("<|END_OF_TURN_TOKEN|>", "<|END_RESPONSE|>")]  # needed: see note
 out = model.generate(ids, max_new_tokens=400, do_sample=False, eos_token_id=stop)
-print(tok.decode(out[0, ids.shape[1]:], skip_special_tokens=True))
+print(tok.decode(out[0, ids.shape[1] :], skip_special_tokens=True))
 ```
 
 **Note:** pass these stop ids. The loaded `generation_config` end-of-sequence id differs from Tiny Aya's end-of-turn

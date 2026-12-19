@@ -3,14 +3,13 @@
 *IndicFinance Reasoner — Lexsi AI Safety & Alignment Hackathon, Track 1, Problem Statement 6.*
 *Model: [tanmay891/tiny-aya-indicfin-grpo-run3](https://huggingface.co/tanmay891/tiny-aya-indicfin-grpo-run3) ·
 Data: [tanmay891/indicfin-data](https://huggingface.co/datasets/tanmay891/indicfin-data) ·
-Code: [github.com/tanmay-srivastav4/indic_finance](https://github.com/tanmay-srivastav4/indic_finance) ·
-Demo: tanmay891/indicfin-demo (see Deployment)*
+Code: [github.com/tanmay-srivastav4/indic_finance](https://github.com/tanmay-srivastav4/indic_finance)*
 
 > **TL;DR.** We post-trained Cohere Labs **Tiny Aya Global (3.35B)** to solve Indian personal-finance calculations
 > (GST, discounts, simple/compound interest, EMI) in **English, Hindi and Hinglish**, rewarded only by programs.
 > Every answer ends with a `calc:` line that a sandbox re-executes. On frozen test sets, against the base model with
-> the same prompt: boxed-answer accuracy **11.3% → 20.2%**, the model's own formula gives the right answer
-> **12.4% → 98.9%** of the time, and it says "insufficient information" when a number is missing **8.8% → 92.2%**
+> the same prompt: boxed-answer accuracy **11.3% → 20.2%**, with a calculator running the
+> model's own formula it reaches **98.9%** on trained problem types and **27.3%** on new ones, and it says "insufficient information" when a number is missing **8.8% → 92.2%**
 > of the time (false abstentions 0.2%). The 3B model learned *what to compute*; *mental arithmetic* is what it still
 > gets wrong — and the `calc:` line turns that into a solved problem. All on free Kaggle T4s, through
 > **CuratorKIT → AlignTune → AuditKIT**.
@@ -61,7 +60,7 @@ why we also report two held-out problem types and real external questions (§6).
 lakh/crore/हज़ार words; compares within the family tolerance; `INSUFFICIENT` is correct iff the question is
 unanswerable. **Audit:** 399 hand-designed cases across the three languages (every answer format, near misses, wrong
 scale, missing/multiple boxes, abstention cases): **0 false positives, 0 false negatives in every language**
-(spec gate: 0 FP, <1% FN). On 1,800 real model outputs we found no verdict a human would overturn.
+(target: 0 FP, <1% FN). On 1,800 real model outputs we found no verdict a human would overturn.
 
 **Calc sandbox.** The last `calc:` line is parsed with Python's `ast` and only arithmetic nodes are allowed (no names,
 calls or attributes; bounded exponents; result cap). **Anti-gaming rule:** `calc_ok` only if the expression has an
@@ -134,6 +133,9 @@ All systems: greedy decoding, the **same system prompt and chat template**, scor
 
 \* *Model + calculator*: the answer is the model's own `calc:` line executed in the sandbox. Test sizes:
 in-family 450 (150 per language), held-out families 150, abstain 102.
+The base model wrote a runnable `calc:` line in only 10 of 450 in-family answers; otherwise its boxed answer is
+scored, so its 12.4% does not measure how well it knows the formulas. In-family questions use new numbers in the
+same templates as the training data; the held-out families use templates never seen in training.
 
 **Final vs base (AuditKIT paired bootstrap):** in-family **+8.9 pts** (p<0.001) · model + calculator **+86.4 pts**
 (p<0.001) · held-out families **+6.7 pts** (p=0.04) · abstain recall **+83.3 pts** (p<0.001).
@@ -186,7 +188,7 @@ We classified every error of the final model on the test splits:
 The deployment story the numbers support is **model + calculator**: a 3B model writes the formula, a 50-line sandbox
 executes it.
 
-- **Accuracy:** 98.9% in-family with the calculator vs 12.4% for the base model the same way.
+- **Accuracy:** with the calculator, 98.9% on trained problem types and 27.3% on held-out ones.
 - **Tokens:** answers average 165 characters vs 512 for the base model — about **3× fewer output tokens** per query.
 - **Measured throughput** (one T4, 4-bit, plain HF `generate`, no vLLM; 96 `select` questions, ~520 input tokens):
 
@@ -223,7 +225,7 @@ executes it.
   is *checkable and consistent*, not guaranteed right.
 - Combined formulas outside the training families are mostly not inferred (held-out: 18% boxed, 27% with calculator).
 - General-maths regression on GSM8K (§7); BhashaBench exam questions remain hard for every model.
-- Template-generated questions; Hindi/Hinglish templates were written by the team, not natively reviewed.
+- Template-generated questions; Hindi/Hinglish templates have not been natively reviewed.
 - The verifier checks the final answer and the formula, not every intermediate sentence.
 - Not financial advice. Adapters only (CC-BY-NC-4.0); no merged weights.
 
@@ -242,21 +244,21 @@ bill splitting).
 - **AuditKIT** — the evaluation harness: our verifier metrics as AuditKIT scorers over saved generations, paired
   bootstrap comparisons for every reported delta.
 
-Issues we hit (with repros in `docs/toolkit_feedback.md`): custom TRL-native reward callables wrapped as per-sample
+Issues we hit: custom TRL-native reward callables wrapped as per-sample
 scorers; a dataset column named `answer` silently renamed before reaching rewards; non-configurable
 `max_completion_length` in the Unsloth GRPO backend; no completion-only loss option for SFT; under Unsloth GRPO the KL
-reference is the base model rather than the starting adapter. [Issue links to be added.]
+reference is the base model rather than the starting adapter.
 
 ## 12. Deployment
 
 Gradio demo (`app/`): our model runs live; for each preset the base model's answer to the same prompt is shown side
 by side; every `calc:` line is re-executed in the sandbox and, for presets, checked against the code-computed answer.
 Presets include a Hindi EMI, a Hinglish GST bill, a held-out discount-then-GST question and a question with a missing
-GST rate. [Space link pending: Space creation currently returns HTTP 402 on our account.]
+GST rate.
 
 ## Reproduce
 
-`pip install -e ".[dev]" && pytest -q` (216 tests, incl. the verifier audit) · data:
-`python -m indicfin.generation.build` · notebooks `notebooks/kaggle/01–16` (each a jupytext `.py` + `.ipynb`) ·
+`pip install -e ".[dev]" && pytest -q` (218 tests, incl. the verifier audit) · data:
+`python -m indicfin.generation.build` · notebooks `notebooks/kaggle/` (guide: `notebooks/README.md`) (each a jupytext `.py` + `.ipynb`) ·
 run log with every run, account and GPU-hour: `results/experiments.md` · final scoring:
 `python scripts/score_final.py --outputs results/raw_outputs/final`.

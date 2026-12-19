@@ -1,4 +1,4 @@
-"""Freeze the splits: write configs/FROZEN.json with per-split sha256 of the canonical JSONL (spec 6.4).
+"""Freeze the splits: write configs/FROZEN.json with per-split sha256 of the canonical JSONL.
 
 Data files are gitignored, but the build is deterministic, so tests/test_split_leakage.py rebuilds in memory and
 asserts the checksums still match: any change to generator/templates/config after the freeze fails the tests.

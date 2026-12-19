@@ -1,6 +1,6 @@
 """Greedy batched generation + verifier scoring (used for dev checks during training and for E0/E-final evals).
 
-Same system prompt + chat template for every system (spec 10). Torch/transformers are imported lazily so the
+Same system prompt + chat template for every system. Torch/transformers are imported lazily so the
 scoring half is usable (and tested) without a GPU.
 """
 

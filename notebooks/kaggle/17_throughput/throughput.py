@@ -7,7 +7,7 @@
 # ---
 
 # %% [markdown]
-# # indicfin 17: throughput for ROI (spec 10). Final adapter vs base, Kaggle T4, plain HF generate (4-bit, as evaluated).
+# # indicfin 17: throughput for ROI. Final adapter vs base, Kaggle T4, plain HF generate (4-bit, as evaluated).
 # v2: with explicit stop ids (v1 showed generation never stopped). 96 `select` questions (not test), batch 1 (latency) and batch 16 (throughput); output tokens counted exactly.
 
 # %%

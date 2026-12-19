@@ -1,4 +1,4 @@
-"""Rejection-sampling fine-tuning, co-main reward-based method (spec 8.6).
+"""Rejection-sampling fine-tuning, co-main reward-based method.
 
     sample the SFT model 8x per unguided-pool problem (difficulty pass count 1-7, incl. unanswerable)
            and 4x per G1 prompt (first gold step given) of the 0/8 problems

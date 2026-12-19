@@ -10,7 +10,7 @@
 # # indicfin 03: curriculum SFT (E1)
 # SFT-1 (T1+T2) -> SFT-2 (T3 x2 + 30% replay), completion-only loss, dev verifier accuracy after each stage.
 # Logic lives in `indicfin.training.sft`; this notebook only sets up and calls it.
-# `SMOKE = True` runs 5 steps per stage on 16 dev rows (spec: smoke-test every config before a full run).
+# `SMOKE = True` runs 5 steps per stage on 16 dev rows (smoke-test every config before a full run).
 
 # %% Settings
 SMOKE = False

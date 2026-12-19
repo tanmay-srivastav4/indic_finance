@@ -1,4 +1,4 @@
-"""VeRC-GRPO reward callables (spec 7.4). TRL signature: fn(prompts, completions, **columns) -> list[float].
+"""VeRC-GRPO reward callables. TRL signature: fn(prompts, completions, **columns) -> list[float].
 
 Columns (one list entry per completion): gold_answer, answerable, tol_abs, tol_rel, question_numbers, language,
 expected_values, n_expected_steps, guidance. Only the completion is scored (a guided prefix lives in the prompt).

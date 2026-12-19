@@ -75,7 +75,7 @@ Correct = exactly one box, value within the family tolerance (`target.tol_abs` /
 
 ## Limitations
 Template-generated: wording is less varied than real user questions, so in-distribution scores are optimistic.
-Hindi/Hinglish templates were written by the team and not yet natively reviewed. Not financial advice.
+Hindi/Hinglish templates have not been natively reviewed. Not financial advice.
 """
 
 token = open(glob.glob("/kaggle/input/**/hf_token.txt", recursive=True)[0]).read().strip()

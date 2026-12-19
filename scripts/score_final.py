@@ -47,8 +47,9 @@ def main() -> None:
         res["tests"][split] = {s: score(recs, [o["completion"] for o in outs]) for s, outs in runs.items()}
         rep, _ = run(recs, runs, baseline="base")
         res["auditkit"][split] = rep
-    bbf = jl("data/bbf_eval.jsonl")
-    for s in SYSTEMS:
+    bbf_path = Path("data/bbf_eval.jsonl")  # downloaded separately (notebooks/kaggle/13_bbf)
+    bbf = jl(bbf_path) if bbf_path.exists() else []
+    for s in SYSTEMS if bbf else []:
         if f := find(a.outputs, f"out_{s}_bbf.jsonl") or find(a.outputs, f"out_{s}_bbf_eval.jsonl"):
             res["bbf"][s] = score_mcq(bbf, [o["completion"] for o in jl(f)])
     Path(a.out).parent.mkdir(parents=True, exist_ok=True)

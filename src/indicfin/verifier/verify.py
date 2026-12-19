@@ -1,4 +1,4 @@
-"""verify(record, completion): the single definition of "correct" (training reward AND eval metric, spec 7.1)."""
+"""verify(record, completion): the single definition of "correct" (training reward AND eval metric)."""
 
 import re
 from collections.abc import Mapping, Sequence

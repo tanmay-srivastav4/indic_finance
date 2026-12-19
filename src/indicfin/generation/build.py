@@ -1,4 +1,4 @@
-"""Build all splits: template questions + code-written solutions in en/hi/hinglish (spec 6.2).
+"""Build all splits: template questions + code-written solutions in en/hi/hinglish.
 
 Splits are assigned per group (one problem rendered in up to 3 languages) and every (family, params)
 is used at most once across all splits, so no problem can leak between train and test.
@@ -60,7 +60,7 @@ def _record(fid, p, lang, missing, split, gid, cfg, rng) -> dict:
         generator_version=cfg["generator_version"],
         seed=cfg["seed"],
     ).model_dump()
-    v = verify(rec, rec["solution"])  # spec 6.3: every code-written solution must pass the verifier
+    v = verify(rec, rec["solution"])  # every code-written solution must pass the verifier
     assert v.correct and (v.calc_ok is True if rec["answerable"] else v.calc_ok is None), (rec["id"], v)
     return rec
 

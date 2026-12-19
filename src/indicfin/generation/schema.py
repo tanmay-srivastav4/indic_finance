@@ -1,4 +1,4 @@
-"""Record schema (spec 6.1). Decimals are stored as strings."""
+"""Record schema. Decimals are stored as strings."""
 
 from typing import Literal
 

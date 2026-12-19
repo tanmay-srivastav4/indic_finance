@@ -1,4 +1,4 @@
-# Dataset build (spec 6). Deterministic: same seed + generator_version => byte-identical files.
+# Dataset build. Deterministic: same seed + generator_version => byte-identical files.
 seed: 1234
 generator_version: "0.1.0"
 # Probability of keeping each language rendering in lang_mix splits => ~40/35/25 en/hi/hinglish.

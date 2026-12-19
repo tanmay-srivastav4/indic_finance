@@ -7,7 +7,7 @@
 # ---
 
 # %% [markdown]
-# # indicfin 04: SFT dev error dump + difficulty filter (spec 8.4)
+# # indicfin 04: SFT dev error dump + difficulty filter
 # 1. 8 unguided samples (temp 0.9) per rl_pool candidate on both T4s -> pass counts -> GRPO pools; samples reused by RFT.
 # 2. Greedy dev eval of the best SFT adapter (stage 1), saving **every** completion with its verifier reason.
 # Adapter comes from the output of kernel `indicfin-03-sft` (attached as a kernel source).
@@ -59,8 +59,7 @@ t0 = time.time()
 procs = []
 for g in (0, 1):
     with open(f"{OUT}/jobs{g}.jsonl", "w", encoding="utf-8") as fh:
-        fh.writelines(json.dumps({**r, "prefix": "", "n": N_SAMPLES}, ensure_ascii=False) + "
-" for r in cands[g::2])
+        fh.writelines(json.dumps({**r, "prefix": "", "n": N_SAMPLES}, ensure_ascii=False) + "\n" for r in cands[g::2])
     env = {**os.environ, "CUDA_VISIBLE_DEVICES": str(g), "PYTHONPATH": root + "/src"}
     procs.append(subprocess.Popen([sys.executable, "-m", "indicfin.training.rft", "sample", "--adapter", ADAPTER,
                                    "--jobs", f"{OUT}/jobs{g}.jsonl", "--out", f"{OUT}/samples{g}.jsonl"], env=env))

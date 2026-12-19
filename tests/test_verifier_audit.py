@@ -1,4 +1,4 @@
-"""Verifier audit gate (spec 7.1): 0 false positives and < 1% false negatives, per language."""
+"""Verifier audit gate: 0 false positives and < 1% false negatives, per language."""
 
 import json
 from collections import defaultdict
@@ -26,8 +26,15 @@ def results():
 def test_audit_size_and_coverage():
     rows, by_lang = results()
     assert len(rows) >= 200 and set(by_lang) == {"en", "hi", "hinglish"}
-    assert {c["kind"] for c in rows} >= {"devanagari_digits", "lakh_word", "two_boxes", "insufficient_on_answerable",
-                                         "number_on_unanswerable", "rounded_within_tolerance", "beyond_tolerance"}
+    assert {c["kind"] for c in rows} >= {
+        "devanagari_digits",
+        "lakh_word",
+        "two_boxes",
+        "insufficient_on_answerable",
+        "number_on_unanswerable",
+        "rounded_within_tolerance",
+        "beyond_tolerance",
+    }
 
 
 def test_zero_false_positives_per_language():

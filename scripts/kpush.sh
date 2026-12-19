@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Push a Kaggle notebook folder: <dir>/<name>.py (jupytext "# %%" cells) -> <name>.ipynb -> kaggle kernels push.
-# Usage: scripts/kpush.sh notebooks/kaggle/01_sft_smoke [timeout_seconds]
+# Usage: scripts/kpush.sh notebooks/kaggle/03_sft [timeout_seconds]
 set -euo pipefail
 dir="$1"; timeout="${2:-5400}"
 cd "$dir"

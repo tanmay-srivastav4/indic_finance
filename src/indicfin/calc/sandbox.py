@@ -121,7 +121,7 @@ def run_calc(text: str) -> Decimal | None:
 
 
 def calc_ok(text: str, question_numbers: list[Decimal], boxed: Decimal, tol_abs: Decimal, tol_rel: Decimal) -> bool:
-    """Anti-gaming rule (spec 7.3): >=1 operator, >=2 distinct question numbers used, value matches the box."""
+    """Anti-gaming rule: >=1 operator, >=2 distinct question numbers used, value matches the box."""
     expr = extract_calc(text)
     if not expr or not _has_operator(expr):
         return False

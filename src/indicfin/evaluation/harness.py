@@ -1,4 +1,4 @@
-"""AuditKIT evaluation harness (spec 10): our verifier as AuditKIT scorers over saved generations.
+"""AuditKIT evaluation harness: our verifier as AuditKIT scorers over saved generations.
 
 Generation runs on Kaggle (indicfin.evaluation.batch, greedy, same system prompt for every system); scoring and the
 paired comparisons run anywhere through AuditKIT (`model="precomputed"`), so every reported number goes through one

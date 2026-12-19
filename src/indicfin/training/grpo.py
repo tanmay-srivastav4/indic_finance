@@ -1,4 +1,4 @@
-"""VeRC-GRPO phases A -> B -> C (spec 8.5) via AlignTune create_rl_trainer(algorithm="grpo", backend="unsloth").
+"""VeRC-GRPO phases A -> B -> C via AlignTune create_rl_trainer(algorithm="grpo", backend="unsloth").
 
 Every phase trains the same in-memory LoRA model, which starts from the SFT adapter. Plain TRL 1.7.1 would copy the
 pre-trained adapter into a frozen "ref" adapter, but under Unsloth's patched trainer the smoke run measured KL ~1.0

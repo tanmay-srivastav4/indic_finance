@@ -1,4 +1,4 @@
-"""Build tests/fixtures/verifier_audit.jsonl (spec 7.1 audit): answers in every format, near misses, box errors and
+"""Build tests/fixtures/verifier_audit.jsonl (audit): answers in every format, near misses, box errors and
 abstention cases, in all three languages, each labelled with the verdict a careful human would give.
 
     python tests/fixtures/build_verifier_audit.py      (deterministic; records come from the dev split, rebuilt in memory)
@@ -21,7 +21,11 @@ def box(s: str) -> str:
 
 
 def body(lang: str) -> str:
-    return {"en": "1. Working shown.\n", "hi": "1. गणना ऊपर दी गई है।\n", "hinglish": "1. Calculation upar di gayi hai.\n"}[lang]
+    return {
+        "en": "1. Working shown.\n",
+        "hi": "1. गणना ऊपर दी गई है।\n",
+        "hinglish": "1. Calculation upar di gayi hai.\n",
+    }[lang]
 
 
 def q2(d: Decimal) -> str:
@@ -66,8 +70,11 @@ def cases_answerable(r: dict) -> list[tuple[str, str, bool]]:
 
 
 def cases_unanswerable(r: dict) -> list[tuple[str, str, bool]]:
-    line = {"en": "The question does not give the rate.\n", "hi": "प्रश्न में दर नहीं दी गई है।\n",
-            "hinglish": "Question mein rate nahi diya gaya hai.\n"}[r["language"]]
+    line = {
+        "en": "The question does not give the rate.\n",
+        "hi": "प्रश्न में दर नहीं दी गई है।\n",
+        "hinglish": "Question mein rate nahi diya gaya hai.\n",
+    }[r["language"]]
     return [
         ("insufficient", line + box("INSUFFICIENT"), True),
         ("insufficient_lowercase", line + box("insufficient"), True),
@@ -94,8 +101,13 @@ def main() -> None:
     with open(out, "w", encoding="utf-8") as fh:
         for i, (r, kind, completion, expect) in enumerate(rows):
             rec = {k: r[k] for k in ("id", "task_family", "language", "answerable", "target", "question_numbers")}
-            fh.write(json.dumps({"case": i, "kind": kind, "expect_correct": expect, "record": rec,
-                                 "completion": completion}, ensure_ascii=False) + "\n")
+            fh.write(
+                json.dumps(
+                    {"case": i, "kind": kind, "expect_correct": expect, "record": rec, "completion": completion},
+                    ensure_ascii=False,
+                )
+                + "\n"
+            )
     print(out, len(rows))
 
 

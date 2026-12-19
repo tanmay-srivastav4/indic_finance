@@ -1,4 +1,4 @@
-"""Demo presets (spec 11): fresh questions from our generator, checked against every split so none is a train/test
+"""Demo presets: fresh questions from our generator, checked against every split so none is a train/test
 item. Base-model and our-model answers are filled in later on GPU (precomputed for the side-by-side view).
 
     PYTHONPATH=src python app/make_presets.py
